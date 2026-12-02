@@ -42,8 +42,10 @@ mobileLayout.addEventListener('change', hideCursor);
 const assets = 'assets/var5/';
 const caseDetails = {
   drinks: {
-    description: 'Концепт упаковки кваса для HT Reviews в эстетике рыцарского турнира. Придумала образы четырёх вкусов, разработала упаковку и создала иллюстрации и имиджевые сцены с помощью нейросетей.',
-    tag: '1 · Упаковка',
+    description: 'Упаковка и имиджевая кампания для HT Reviews. Четыре вкуса кваса стали рыцарями Великого турнира вкусов.',
+    task: 'Разработать концепт мерча для HT Reviews — серию упаковок для четырёх вкусов кваса. Собрать их в одну коллекцию и придумать визуальную историю, которая продолжится за пределами банки.',
+    solution: 'Я придумала Великий турнир вкусов. У каждого вкуса появились своё королевство и свой рыцарь. Один сюжет связал дизайн этикеток, образы персонажей и имиджевую съёмку.',
+    story: '#drinks-story',
   },
   brand: {
     description: 'Обновила фирменный стиль YUMAPOS и собрала правила его применения в брендбук.',
@@ -69,6 +71,7 @@ function openCase(caseId) {
 
   const article = document.querySelector('#case-template').content.firstElementChild.cloneNode(true);
   const cover = article.querySelector('.case-cover');
+  if (detail?.story) cover.classList.add('case-cover-featured');
   if (caseId === 'drinks') cover.classList.add('drinks-cover');
   if (isSticker) cover.classList.add('sticker-cover');
   cover.querySelector('h1').textContent = title;
@@ -77,10 +80,19 @@ function openCase(caseId) {
   cover.querySelector('small').hidden = !tags;
   if (image) cover.querySelector('.tile-image img').src = image;
   else cover.querySelector('.tile-image').remove();
-  article.querySelector('.case-task p').textContent = description ?? '';
-  const sectionTag = article.querySelector('.case-section small');
-  sectionTag.textContent = detail?.tag ?? '';
-  sectionTag.hidden = !detail?.tag;
+  article.querySelector('.case-task p').textContent = detail?.task ?? description ?? '';
+  const solution = article.querySelector('.case-solution');
+  if (detail?.solution) {
+    solution.querySelector('p').textContent = detail.solution;
+    solution.hidden = false;
+  }
+  if (detail?.story) {
+    article.querySelector('.case-body').append(document.querySelector(detail.story).content.cloneNode(true));
+    const role = document.createElement('span');
+    role.className = 'case-cover-role';
+    role.textContent = 'Моя роль · Концепция, дизайн упаковки, иллюстрации, генерация и ретушь сцен';
+    cover.querySelector('small').append(role);
+  }
 
   projects.replaceChildren(article);
   projects.setAttribute('aria-label', title);
