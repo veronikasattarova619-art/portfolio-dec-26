@@ -70,7 +70,7 @@ img { display: block; }
 .collage { position: relative; width: 250px; height: 159px; margin: 0 auto; }
 .portrait { position: absolute; left: 72px; top: 0; width: 105.48px; height: 111.18px; border: 2.59px solid #fff; border-radius: 17.485px; overflow: hidden; background: #efefef; box-shadow: .43px .65px .65px #0000001f; }
 .portrait img { position: absolute; left: calc(50% + 2.9px); bottom: -38.32px; width: 99.892px; height: 149.497px; transform: translateX(-50%); object-fit: cover; }
-.intro > p { margin-top: 1px; color: var(--muted); font: 16px/1.2 var(--body-font); }
+.intro > p { margin-top: 1px; color: var(--muted); font: var(--body-size)/1.2 var(--body-font); }
 .intro h1, .copy h2, .case-view h1, .case-body h2 {
   font: 868 var(--heading-size)/.99 var(--display-font);
   font-variation-settings: var(--headline);
