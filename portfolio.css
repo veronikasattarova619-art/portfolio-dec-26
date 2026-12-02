@@ -70,7 +70,7 @@ img { display: block; }
 .collage { position: relative; width: 250px; height: 159px; margin: 0 auto; }
 .portrait { position: absolute; left: 72px; top: 0; width: 105.48px; height: 111.18px; border: 2.59px solid #fff; border-radius: 17.485px; overflow: hidden; background: #efefef; box-shadow: .43px .65px .65px #0000001f; }
 .portrait img { position: absolute; left: calc(50% + 2.9px); bottom: -38.32px; width: 99.892px; height: 149.497px; transform: translateX(-50%); object-fit: cover; }
-.intro > p { margin-top: 1px; color: var(--muted); font: var(--body-size)/1.15 var(--display-font); font-variation-settings: var(--condensed); }
+.intro > p { margin-top: 1px; color: var(--muted); font: 16px/1.2 var(--body-font); }
 .intro h1, .copy h2, .case-view h1, .case-body h2 {
   font: 868 var(--heading-size)/.99 var(--display-font);
   font-variation-settings: var(--headline);
@@ -78,11 +78,17 @@ img { display: block; }
 }
 .intro h1 { margin-top: 14px; color: #18181ae6; }
 
-.role { display: grid; grid-template-columns: minmax(0, 1fr) calc(109px + var(--type-growth) * 7); gap: 28px; }
-.role h3, .role small { font-family: var(--display-font); font-variation-settings: var(--condensed); font-weight: 400; }
-.role h3 { color: var(--muted); margin-bottom: 5px; }
+.role-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-bottom: 5px;
+  font: 16px/1.2 var(--body-font);
+}
+.role h3 { color: var(--muted); font: inherit; }
+.role-dates { color: #4d88db; }
 .role p { font-size: var(--small-size); line-height: 1.2; }
-.role small { text-align: right; color: #4d88db; font-size: var(--small-size); line-height: 1.28; }
 .separator { width: 100%; height: 1px; margin: 14px 0; }
 
 .projects { display: grid; gap: 5px; min-width: 0; }
@@ -235,8 +241,7 @@ img { display: block; }
   .profile-sticker.telegram { --x: 171px; --y: 34px; }
   .profile-sticker.flower { --x: 143px; --y: 76px; }
   .experience { margin: 23px auto 0; border-top: 1px solid #e2e2e2; padding-top: 15px; }
-  .role { grid-template-columns: minmax(0, 1fr) minmax(0, 100px); gap: 12px; }
-  .role small { color: #275b9d; }
+  .role-dates { color: #275b9d; }
   .separator { margin: 10px 0; }
 
   .projects { gap: 8px; scroll-margin-top: 8px; }
