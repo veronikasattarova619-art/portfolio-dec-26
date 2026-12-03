@@ -42,8 +42,6 @@ mobileLayout.addEventListener('change', hideCursor);
 const assets = 'assets/var5/';
 const caseDetails = {
   drinks: {
-    coverLabel: 'Квас',
-    coverTitle: 'Drinks Collection',
     description: 'Упаковка и имиджевая кампания для HT Reviews. Четыре вкуса кваса стали рыцарями Великого турнира вкусов.',
     task: 'Разработать концепт мерча для HT Reviews — серию упаковок для четырёх вкусов кваса. Собрать их в одну коллекцию и придумать визуальную историю, которая продолжится за пределами банки.',
     solution: 'Я придумала Великий турнир вкусов. У каждого вкуса появились своё королевство и свой рыцарь. Один сюжет связал дизайн этикеток, образы персонажей и имиджевую съёмку.',
@@ -76,14 +74,7 @@ function openCase(caseId) {
   if (detail?.story) cover.classList.add('case-cover-featured');
   if (caseId === 'drinks') cover.classList.add('drinks-cover');
   if (isSticker) cover.classList.add('sticker-cover');
-  const heading = cover.querySelector('h1');
-  heading.textContent = title;
-  if (detail?.coverLabel && detail.coverTitle) {
-    const label = document.createElement('span');
-    label.className = 'case-cover-label';
-    label.textContent = detail.coverLabel;
-    heading.replaceChildren(label, ' ' + detail.coverTitle);
-  }
+  cover.querySelector('h1').textContent = title;
   cover.querySelector('p').textContent = description ?? '';
   cover.querySelector('small').textContent = tags ?? '';
   cover.querySelector('small').hidden = !tags;
