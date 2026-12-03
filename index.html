@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
-  <link rel="stylesheet" href="portfolio.css?v=service-pages">
-  <script defer src="portfolio.js?v=service-pages"></script>
+  <link rel="stylesheet" href="portfolio.css?v=case-scroll">
+  <script defer src="portfolio.js?v=case-scroll"></script>
 </head>
 <body>
   <div class="layout">
@@ -59,7 +59,7 @@
       </section>
     </aside>
 
-    <main id="projects" class="projects" aria-label="Проекты">
+    <main id="projects" class="projects" aria-label="Проекты" tabindex="0">
       <a class="tile hero dark" href="?case=drinks" data-pointer>
         <div class="tile-image"><img class="hero-photo" src="assets/var5/home-imgRectangle34624171.png" alt=""></div>
         <div class="copy" style="--copy:234px"><h2>Квас Drinks Collection</h2><p>Разработала концепт упаковки кваса для HT Reviews, вдохновлённый рыцарскими турнирами.</p></div>
@@ -155,8 +155,16 @@
         </div>
       </div>
       <nav class="case-related" aria-label="Другие кейсы">
-        <a><span>Предыдущий кейс</span><strong></strong></a>
-        <a><span>Следующий кейс</span><strong></strong></a>
+        <a class="tile dark" data-pointer>
+          <div class="tile-image"><img alt="" loading="lazy" decoding="async"></div>
+          <div class="copy"><h2></h2></div>
+          <small></small>
+        </a>
+        <a class="tile dark" data-pointer>
+          <div class="tile-image"><img alt="" loading="lazy" decoding="async"></div>
+          <div class="copy"><h2></h2></div>
+          <small></small>
+        </a>
       </nav>
     </article>
   </template>

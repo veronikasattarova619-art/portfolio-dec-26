@@ -34,7 +34,7 @@ window.addEventListener('scroll', () => {
   const x = parseFloat(cursor.style.left);
   const y = parseFloat(cursor.style.top);
   showCursor(document.elementFromPoint(x, y)?.closest('[data-pointer]'), x, y);
-}, { passive: true });
+}, { passive: true, capture: true });
 window.addEventListener('blur', hideCursor);
 window.addEventListener('pagehide', hideCursor);
 mobileLayout.addEventListener('change', hideCursor);
@@ -42,7 +42,8 @@ mobileLayout.addEventListener('change', hideCursor);
 const assets = 'assets/var5/';
 const caseDetails = {
   drinks: {
-    image: assets + 'kvass-cover-knights.webp',
+    image: assets + 'kvass-cover-journey.webp',
+    related: ['eco', 'studyspace'],
     tags: '2026 · Упаковка · ИИ-фотосессия',
     description: 'Упаковка и имиджевая кампания для HT Reviews. Четыре вкуса кваса стали рыцарями Великого турнира вкусов.',
     task: 'Разработать концепт мерча для HT Reviews — серию упаковок для четырёх вкусов кваса. Собрать их в одну коллекцию и придумать визуальную историю, которая продолжится за пределами банки.',
@@ -113,6 +114,10 @@ const sections = new Map([
 ]);
 const sectionLinks = document.querySelectorAll('[data-section]');
 let activeRoute = null;
+const scrollPositions = new Map();
+let activeEntry = history.state?.portfolioEntry ?? crypto.randomUUID();
+history.replaceState({ ...history.state, portfolioEntry: activeEntry }, '');
+history.scrollRestoration = 'manual';
 
 function routeFor(url) {
   const page = url.searchParams.get('page');
@@ -127,14 +132,18 @@ function caseTitle(caseId) {
   return caseDetails[caseId]?.title ?? link.querySelector('h2')?.textContent.replace(/\s+/g, ' ') ?? link.getAttribute('aria-label');
 }
 
+function cardImage(link) {
+  return (link.querySelector('.tile-image img') ??
+    link.parentElement.querySelector('.image-tile img'))?.getAttribute('src');
+}
+
 function renderCase(caseId) {
   const link = caseLinks.get(caseId);
   const detail = caseDetails[caseId];
   const title = caseTitle(caseId);
   const description = detail?.description ?? link.querySelector('.copy p')?.textContent;
   const tags = detail?.tags ?? link.querySelector('small')?.textContent.trim();
-  const image = detail?.image ?? (link.querySelector('.tile-image img') ??
-    link.parentElement.querySelector('.image-tile img'))?.getAttribute('src');
+  const image = detail?.image ?? cardImage(link);
 
   const article = document.querySelector('#case-template').content.firstElementChild.cloneNode(true);
   const cover = article.querySelector('.case-cover');
@@ -158,14 +167,22 @@ function renderCase(caseId) {
   }
 
   const index = caseOrder.indexOf(caseId);
-  const neighbors = [
+  const neighbors = detail?.related ?? [
     caseOrder[(index + caseOrder.length - 1) % caseOrder.length],
     caseOrder[(index + 1) % caseOrder.length],
   ];
   article.querySelectorAll('.case-related a').forEach((related, i) => {
     const neighbor = neighbors[i];
     related.href = '?case=' + neighbor;
-    related.querySelector('strong').textContent = caseTitle(neighbor);
+    const card = caseLinks.get(neighbor);
+    const photo = cardImage(card) ?? caseDetails[neighbor]?.image;
+    const imageSlot = related.querySelector('.tile-image img');
+    if (photo) imageSlot.src = photo;
+    else imageSlot.parentElement.remove();
+    related.querySelector('h2').textContent = caseTitle(neighbor);
+    const tags = related.querySelector('small');
+    tags.textContent = card.querySelector('small')?.textContent.trim() ?? caseDetails[neighbor]?.tags ?? '';
+    tags.hidden = !tags.textContent;
   });
   return article;
 }
@@ -205,6 +222,15 @@ function focusRoute(target) {
   target.focus({ preventScroll: true });
 }
 
+function currentScroll() {
+  return mobileLayout.matches ? window.scrollY : projects.scrollTop;
+}
+
+function scrollToPosition(top) {
+  if (mobileLayout.matches) window.scrollTo(0, top);
+  else projects.scrollTop = top;
+}
+
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="?case="], a[href^="?page="], a[data-projects-home]');
@@ -221,14 +247,26 @@ document.addEventListener('click', event => {
     return;
   }
   if (route !== activeRoute) {
-    history.pushState({ portfolioFromProjects: caseLinks.has(route) && !activeRoute }, '', url);
+    scrollPositions.set(activeEntry, currentScroll());
+    activeEntry = crypto.randomUUID();
+    history.pushState({
+      portfolioEntry: activeEntry,
+      portfolioFromProjects: caseLinks.has(route) && !activeRoute,
+    }, '', url);
     focusRoute(renderRoute(route));
   }
-  window.scrollTo(0, 0);
+  scrollToPosition(0);
 });
 
-window.addEventListener('popstate', () => {
+window.addEventListener('popstate', event => {
+  scrollPositions.set(activeEntry, currentScroll());
+  activeEntry = event.state?.portfolioEntry;
+  if (!activeEntry) {
+    activeEntry = crypto.randomUUID();
+    history.replaceState({ ...event.state, portfolioEntry: activeEntry }, '');
+  }
   focusRoute(renderRoute(routeFor(new URL(location.href))));
+  scrollToPosition(scrollPositions.get(activeEntry) ?? 0);
 });
 
 renderRoute(routeFor(new URL(location.href)));
