@@ -12,7 +12,7 @@
 :root {
   --radius: 15px;
   --frame-gap: 5px;
-  --content-inset: 26px;
+  --content-inset: 32px;
   --display-font: "Roboto Flex", "Arial Narrow", sans-serif;
   --body-font: "PT Sans", Arial, sans-serif;
   --condensed: "wdth" 69;
@@ -458,7 +458,7 @@ img { display: block; }
 }
 
 @media (max-width: 1279px) {
-  :root { --content-inset: 16px; }
+  :root { --content-inset: 20px; }
   .layout { display: block; width: min(100%, 648px); margin-inline: auto; padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
   .profile-panel { position: static; display: block; height: auto; overflow: visible; margin-bottom: 8px; padding: var(--content-inset); }
   .profile-header { display: none; }
