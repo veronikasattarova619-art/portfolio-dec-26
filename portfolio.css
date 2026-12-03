@@ -202,6 +202,7 @@ img { display: block; }
   grid-template-rows: auto 1fr auto;
   min-height: calc((var(--row-height) + 24px) * 2 / 3);
 }
+.case-cover-featured.drinks-cover .tile-image img { object-position: center 35%; }
 .case-cover-featured.drinks-cover .tile-image::after {
   position: absolute;
   inset: 0;
