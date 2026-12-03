@@ -56,54 +56,20 @@ const caseDetails = {
     tags: 'Личный проект · Продуктовый дизайн',
     story: '#studyspace-story',
   },
-  'back-office': {
-    description: 'Обновила бэк-офис YUMAPOS и собрала дизайн-систему для его интерфейсов.',
-    task: 'Обновить визуальный язык большого продукта для управления рестораном и сделать так, чтобы команда могла последовательно применять его на разных страницах и в новых сценариях.',
-    solution: 'Я переработала ключевые экраны, создала компоненты и их состояния, спроектировала семантическую палитру и описала правила использования в гайдах.',
-    story: '#office-story',
-  },
-  game: {
-    description: 'Визуальная концепция карточек и подготовка материалов к печати для настольной игры о ценностях Ленстройтреста.',
-    task: 'В команде TSQ Consulting нужно было оформить корпоративную настольную игру по фирменному стилю Ленстройтреста и подготовить комплект к производству.',
-    solution: 'Я участвовала в разработке концепции карт и подготовке материалов к печати. Команда связала ценности компании с архитектурой Петербурга: от настоящих зданий на карточках до городского маршрута на игровом поле.',
-    story: '#game-story',
-  },
-  smile: {
-    description: 'Сделала самостоятельный сайт digital-агентства для HoReCa и ритейла.',
-    task: 'Дать рекламному отделу собственный сайт для привлечения клиентов за пределами компании. Посетитель должен быстро понять, какие задачи решает агентство и как обратиться за консультацией.',
-    solution: 'На основе концепции маркетолога я разработала визуальный стиль, сгруппировала услуги по задачам клиента, сгенерировала изображения и собрала адаптивный лендинг в Tilda.',
-    story: '#smile-story',
-  },
   brand: {
-    title: 'YUMAPOS — фирменный стиль и брендбук',
-    description: 'Обновила визуальный стиль YUMAPOS и собрала правила его применения в брендбук.',
-    task: 'Собрать единые визуальные правила для команды, которая выпускает сайт, презентации и маркетинговые материалы для ресторанного бизнеса.',
-    solution: 'Я систематизировала логотип, палитру и типографику, закрепила модульный паттерн и описала фотостиль. В брендбук вошли примеры композиций, правила генерации фотографий и два уровня детализации иллюстраций.',
-    tags: '2026 · Айдентика · Брендбук',
-    image: assets + 'brand-cover.webp',
-    story: '#brand-story',
+    description: 'Обновила фирменный стиль YUMAPOS и собрала правила его применения в брендбук.',
+    image: assets + 'home-imgImage48.png',
   },
   tilda: {
-    title: 'YUMAPOS — обновление сайта на Tilda',
-    description: 'Обновила главную, продуктовую страницу для кухни и общий хэдер YUMAPOS.',
-    task: 'Показать, как продукты YUMAPOS связаны между собой, и сократить путь посетителя к нужному инструменту, его описанию или заявке.',
-    solution: 'Я спроектировала и собрала на Tilda главную и страницу приложения для кухни. Переработала общий хэдер: сгруппировала продукты и решения по разным входам и сохранила быстрый доступ к контактам и расчёту стоимости.',
-    tags: '2026 · Веб-дизайн · Tilda',
-    image: assets + 'tilda-cover.webp',
-    story: '#tilda-story',
-  },
-  eco: {
-    description: 'Конкурсный концепт лендинга для бренда натуральных соков.',
-    task: 'Предложить визуальную концепцию лендинга Eco Fruits, бренда натуральных соков.',
-    solution: 'Я сделала упаковку и фруктовые акценты центром визуальной подачи, чтобы характер продукта считывался с первого экрана.',
-    story: '#eco-story',
+    description: 'Проектирую и собираю на Tilda обновлённые страницы сайта YUMAPOS.',
+    image: assets + 'home-imgImage412.png',
   },
 };
 
 const projectCards = Array.from(projects.childNodes);
 const projectLabel = projects.getAttribute('aria-label');
 const portfolioTitle = document.title;
-const caseLinks = new Map(Array.from(projects.querySelectorAll('a[href^="?case="]:not([aria-hidden="true"])'), link => [
+const caseLinks = new Map(Array.from(projects.querySelectorAll('a[href^="?case="]'), link => [
   new URL(link.href).searchParams.get('case'), link,
 ]));
 let activeCase = null;
@@ -117,9 +83,10 @@ function caseFor(url) {
 function renderCase(caseId) {
   const link = caseLinks.get(caseId);
   const detail = caseDetails[caseId];
-  const title = detail?.title ?? link.querySelector('h2')?.textContent.replace(/\s+/g, ' ') ?? link.getAttribute('aria-label');
+  const isSticker = link.classList.contains('sticker');
+  const title = link.querySelector('h2')?.textContent.replace(/\s+/g, ' ') ?? link.getAttribute('aria-label');
   const description = detail?.description ?? link.querySelector('.copy p')?.textContent;
-  const tags = detail?.tags ?? link.querySelector('small')?.textContent.trim();
+  const tags = detail?.tags ?? link.querySelector('small')?.textContent;
   const image = detail?.image ?? (link.querySelector('.tile-image img') ??
     link.parentElement.querySelector('.image-tile img'))?.getAttribute('src');
 
@@ -127,7 +94,8 @@ function renderCase(caseId) {
   const cover = article.querySelector('.case-cover');
   if (detail?.story) cover.classList.add('case-cover-featured');
   if (caseId === 'drinks') cover.classList.add('drinks-cover');
-  if (!detail?.story && link.classList.contains('sticker')) cover.classList.add('sticker-cover');
+  if (caseId === 'studyspace') cover.classList.add('studyspace-cover');
+  if (isSticker) cover.classList.add('sticker-cover');
   cover.querySelector('h1').textContent = title;
   cover.querySelector('p').textContent = description ?? '';
   cover.querySelector('small').textContent = tags ?? '';
