@@ -200,7 +200,7 @@ img { display: block; }
   --cover-column-gap: clamp(20px, 3vw, 48px);
   display: grid;
   grid-template-rows: auto 1fr auto;
-  min-height: calc(var(--row-height) + 24px);
+  min-height: calc((var(--row-height) + 24px) * 2 / 3);
 }
 .case-cover-featured.drinks-cover .tile-image::after {
   position: absolute;
@@ -210,13 +210,13 @@ img { display: block; }
 }
 .case-cover-featured .back {
   justify-self: start;
-  margin: 20px var(--cover-inset) 0;
+  margin: 12px var(--cover-inset) 0;
 }
 .case-cover-featured .copy {
-  align-self: center;
+  align-self: start;
   width: calc(50% - var(--cover-inset) - var(--cover-column-gap) / 2);
   max-width: none;
-  margin: 24px var(--cover-inset);
+  margin: 14px var(--cover-inset) 16px;
   text-align: left;
 }
 .case-cover-featured .copy h1 {
@@ -233,7 +233,7 @@ img { display: block; }
   position: relative;
   inset: auto;
   max-width: none;
-  margin: 0 var(--cover-inset) 24px;
+  margin: 0 var(--cover-inset) 16px;
   color: #ffffffe0;
   font-size: var(--small-size);
   line-height: 1.3;
@@ -385,14 +385,14 @@ img { display: block; }
   .case-cover.sticker-cover .tile-image img { left: 0; right: 0; width: 100%; }
   .case-cover .copy h1 { font-size: clamp(26px, 7vw, 36px); }
   .case-body { padding: 28px 16px; }
-  .case-cover-featured { --cover-inset: 20px; min-height: 375px; }
+  .case-cover-featured { --cover-inset: 20px; min-height: 250px; }
   .case-cover-featured > .tile-image { position: absolute; aspect-ratio: auto; }
   .case-cover-featured .tile-image img { object-position: 72% center; }
   .case-cover-featured .back { margin-top: 3px; }
-  .case-cover-featured .copy { width: auto; margin: 16px var(--cover-inset); padding: 0; }
+  .case-cover-featured .copy { width: auto; margin: 8px var(--cover-inset) 14px; padding: 0; }
   .case-cover-featured .copy h1 { font-size: var(--body-size); }
   .case-cover-featured .copy p { max-width: 30ch; }
-  .case-cover-featured > small { margin-bottom: 20px; padding: 0; }
+  .case-cover-featured > small { padding: 0; }
   .case-body { --case-image-gap: 8px; }
 }
 @media (max-width: 560px) {

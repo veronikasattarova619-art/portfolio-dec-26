@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
-  <link rel="stylesheet" href="portfolio.css?v=case-cover-size">
-  <script defer src="portfolio.js?v=case-cover-type"></script>
+  <link rel="stylesheet" href="portfolio.css?v=case-cover-height">
+  <script defer src="portfolio.js?v=case-navigation"></script>
 </head>
 <body>
   <div class="layout">
     <aside class="profile-panel" aria-label="О дизайнере">
       <header class="profile-header">
         <nav aria-label="Разделы портфолио">
-          <a href="index.html" aria-current="page">Проекты</a>
+          <a href="index.html" data-projects-home aria-current="page">Проекты</a>
           <a href="https://yandex.ru/" target="_blank" rel="noopener">Как я работаю</a>
           <a href="https://yandex.ru/" target="_blank" rel="noopener">Стоимость</a>
         </nav>
@@ -121,7 +121,7 @@
   </div>
 
   <nav class="mobile-nav" aria-label="Разделы портфолио">
-    <a href="index.html#projects" aria-current="page" aria-label="Проекты">
+    <a href="index.html#projects" data-projects-home aria-current="page" aria-label="Проекты">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Проекты</span>
     </a>
     <a href="https://yandex.ru/" target="_blank" rel="noopener" aria-label="Как я работаю">
@@ -142,7 +142,7 @@
     <article class="case-view">
       <header class="tile case-cover">
         <div class="tile-image"><img alt=""></div>
-        <a class="back" href="index.html#projects"><img src="assets/var5/case-imgEllipse5063.svg" alt="">Все проекты</a>
+        <a class="back" href="index.html#projects" data-projects-home><img src="assets/var5/case-imgEllipse5063.svg" alt="">Все проекты</a>
         <div class="copy"><h1></h1><p></p></div>
         <small></small>
       </header>

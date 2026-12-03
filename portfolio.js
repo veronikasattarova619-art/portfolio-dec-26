@@ -57,10 +57,22 @@ const caseDetails = {
   },
 };
 
-function openCase(caseId) {
-  const link = Array.from(projects.querySelectorAll('a')).find(element => element.getAttribute('href') === '?case=' + caseId);
-  if (!link) return;
+const projectCards = Array.from(projects.childNodes);
+const projectLabel = projects.getAttribute('aria-label');
+const portfolioTitle = document.title;
+const caseLinks = new Map(Array.from(projects.querySelectorAll('a[href^="?case="]'), link => [
+  new URL(link.href).searchParams.get('case'), link,
+]));
+let activeCase = null;
 
+function caseFor(url) {
+  const id = url.searchParams.get('case');
+  const caseId = id === 'site' ? 'tilda' : id;
+  return caseLinks.has(caseId) ? caseId : null;
+}
+
+function renderCase(caseId) {
+  const link = caseLinks.get(caseId);
   const detail = caseDetails[caseId];
   const isSticker = link.classList.contains('sticker');
   const title = link.querySelector('h2')?.textContent.replace(/\s+/g, ' ') ?? link.getAttribute('aria-label');
@@ -92,16 +104,55 @@ function openCase(caseId) {
 
   projects.replaceChildren(article);
   projects.setAttribute('aria-label', title);
-  document.body.classList.add('is-case');
   document.title = title + ' — Вероника Саттарова';
-  if (history.length > 1 && [new URL('./', location.href).href, new URL('index.html', location.href).href].includes(document.referrer)) {
-    article.querySelector('.back').addEventListener('click', event => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      history.back();
-    });
-  }
+  return cover.querySelector('h1');
 }
 
-const caseId = new URLSearchParams(location.search).get('case');
-if (caseId) openCase(caseId === 'site' ? 'tilda' : caseId);
+function renderRoute(caseId) {
+  const previousCase = activeCase;
+  if (caseId === previousCase) return null;
+
+  hideCursor();
+  activeCase = caseId;
+  document.body.classList.toggle('is-case', Boolean(caseId));
+  if (caseId) return renderCase(caseId);
+
+  projects.replaceChildren(...projectCards);
+  projects.setAttribute('aria-label', projectLabel);
+  document.title = portfolioTitle;
+  return caseLinks.get(previousCase);
+}
+
+function focusRoute(target) {
+  if (!target) return;
+  if (target.matches('h1')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="?case="], a[data-projects-home]');
+  if (!link || link.target || link.hasAttribute('download')) return;
+
+  const url = new URL(link.href);
+  const caseId = caseFor(url);
+  const isHomeLink = link.hasAttribute('data-projects-home');
+  if (!caseId && !isHomeLink) return;
+
+  event.preventDefault();
+  if (isHomeLink && link.matches('.back') && history.state?.portfolioFromProjects) {
+    history.back();
+    return;
+  }
+  if (caseId !== activeCase) {
+    history.pushState({ portfolioFromProjects: Boolean(caseId && !activeCase) }, '', url);
+    focusRoute(renderRoute(caseId));
+  }
+  window.scrollTo(0, 0);
+});
+
+window.addEventListener('popstate', () => {
+  focusRoute(renderRoute(caseFor(new URL(location.href))));
+});
+
+renderRoute(caseFor(new URL(location.href)));
