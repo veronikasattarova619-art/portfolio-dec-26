@@ -21,8 +21,9 @@
   --row-height: clamp(400px, 400px + (100vw - 1440px) * .15, 520px);
   --panel-width: clamp(544px, 544px + (100vw - 1440px) * .12, 650px);
   --type-growth: clamp(0px, (100vw - 1920px) * .005, 3px);
-  --body-size: calc(16px + var(--type-growth));
-  --small-size: calc(14px + var(--type-growth) * .75);
+  --text-growth: 0px;
+  --body-size: calc(16px + var(--text-growth));
+  --small-size: calc(14px + var(--text-growth));
   --heading-size: calc(26.954px + var(--type-growth) * 1.5);
 }
 * { box-sizing: border-box; }
@@ -84,7 +85,7 @@ img { display: block; }
   align-items: baseline;
   gap: 2px 8px;
   margin-bottom: 5px;
-  font: 16px/1.2 var(--body-font);
+  font: var(--body-size)/1.2 var(--body-font);
 }
 .role h3 { color: var(--muted); font: inherit; }
 .role-dates { color: #4d88db; }
@@ -440,6 +441,7 @@ img { display: block; }
 }
 
 @media (min-width: 1920px) {
+  :root { --text-growth: min(3px, 1px + var(--type-growth)); }
   .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .hero, .game, .pair { height: calc(var(--row-height) - 20px); }
   .collage {
@@ -491,7 +493,7 @@ img { display: block; }
   .tile .copy h2 { font-size: clamp(24px, 6vw, 30px); }
   a.tile:not(:has(.tile-image)) .copy h2, .case-related .tile .copy h2 { padding-inline-end: 32px; }
   .tile .copy p { max-width: 48ch; }
-  .tile > small { position: static; width: auto; max-width: none; padding: 0 var(--content-inset) var(--content-inset); font-size: 14px; }
+  .tile > small { position: static; width: auto; max-width: none; padding: 0 var(--content-inset) var(--content-inset); font-size: var(--small-size); }
   .ai-badge, .ai-badge img { width: 29px; height: 29px; flex-basis: 29px; }
   a.tile:has(.copy)::after {
     position: absolute;
