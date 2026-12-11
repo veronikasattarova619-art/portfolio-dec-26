@@ -252,16 +252,25 @@ document.addEventListener('click', event => {
   if (!route && !isHomeLink) return;
 
   event.preventDefault();
-  if (isHomeLink && link.matches('.back') && history.state?.portfolioFromProjects) {
-    history.back();
+  const projectDistance = history.state?.portfolioProjectDistance;
+  if (isHomeLink && projectDistance && link.matches('.back, .mobile-nav a')) {
+    history.go(-projectDistance);
     return;
   }
   if (route !== activeRoute) {
-    scrollPositions.set(activeEntry, currentScroll());
+    const scroll = currentScroll();
+    const opensCase = Object.hasOwn(caseDetails, route);
+    const opensFromProjects = opensCase && !activeRoute;
+    scrollPositions.set(activeEntry, scroll);
+    history.replaceState({
+      ...history.state,
+      portfolioScroll: scroll,
+      portfolioProjectCard: opensFromProjects ? route : null,
+    }, '');
     activeEntry = crypto.randomUUID();
     history.pushState({
       portfolioEntry: activeEntry,
-      portfolioFromProjects: Object.hasOwn(caseDetails, route) && !activeRoute,
+      portfolioProjectDistance: opensFromProjects ? 1 : opensCase && projectDistance ? projectDistance + 1 : null,
     }, '', url);
     focusRoute(renderRoute(route));
   }
@@ -275,8 +284,11 @@ window.addEventListener('popstate', event => {
     activeEntry = crypto.randomUUID();
     history.replaceState({ ...event.state, portfolioEntry: activeEntry }, '');
   }
-  focusRoute(renderRoute(routeFor(new URL(location.href))));
-  scrollToPosition(scrollPositions.get(activeEntry) ?? 0);
+  const route = routeFor(new URL(location.href));
+  const focusTarget = renderRoute(route);
+  const projectCard = !route && caseLinks.get(event.state?.portfolioProjectCard);
+  focusRoute(projectCard || focusTarget);
+  scrollToPosition(scrollPositions.get(activeEntry) ?? event.state?.portfolioScroll ?? 0);
 });
 
 renderRoute(routeFor(new URL(location.href)));
