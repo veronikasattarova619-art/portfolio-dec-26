@@ -43,7 +43,6 @@ const assets = 'assets/var5/';
 const caseDetails = {
   drinks: {
     image: assets + 'kvass-cover-journey.webp',
-    related: ['eco', 'studyspace'],
     tags: '2026 · Упаковка · ИИ-фотосессия',
     description: 'Упаковка и имиджевая кампания для HT Reviews. Четыре вкуса кваса стали рыцарями Великого турнира вкусов.',
     task: 'Разработать концепт мерча для HT Reviews — серию упаковок для четырёх вкусов кваса. Собрать их в одну коллекцию и придумать визуальную историю, которая продолжится за пределами банки.',
@@ -80,7 +79,6 @@ const caseDetails = {
     story: '#smile-story',
   },
   brand: {
-    related: ['tilda', 'back-office'],
     title: 'YUMAPOS — фирменный стиль и брендбук',
     description: 'Обновила визуальный стиль YUMAPOS и собрала правила его применения в брендбук.',
     task: 'Собрать единые визуальные правила для команды, которая выпускает сайт, презентации и маркетинговые материалы для ресторанного бизнеса.',
@@ -90,7 +88,6 @@ const caseDetails = {
     story: '#brand-story',
   },
   tilda: {
-    related: ['back-office', 'brand'],
     title: 'YUMAPOS — обновление сайта на Tilda',
     description: 'Обновила главную, продуктовую страницу для кухни и общий хэдер YUMAPOS.',
     task: 'Показать, как продукты YUMAPOS связаны между собой, и сократить путь посетителя к нужному инструменту, его описанию или заявке.',
@@ -115,7 +112,6 @@ const portfolioTitle = document.title;
 const caseLinks = new Map(Array.from(projects.querySelectorAll('a[href^="?case="]:not([aria-hidden="true"])'), link => [
   new URL(link.href).searchParams.get('case'), link,
 ]));
-const caseOrder = [...caseLinks.keys()];
 const sections = new Map([
   ['process', document.querySelector('#process-page')],
   ['pricing', document.querySelector('#pricing-page')],
@@ -175,24 +171,6 @@ function renderCase(caseId) {
     body.append(document.querySelector(detail.story).content.cloneNode(true));
   }
 
-  const index = caseOrder.indexOf(caseId);
-  const neighbors = detail?.related ?? [
-    caseOrder[(index + caseOrder.length - 1) % caseOrder.length],
-    caseOrder[(index + 1) % caseOrder.length],
-  ];
-  article.querySelectorAll('.case-related a').forEach((related, i) => {
-    const neighbor = neighbors[i];
-    related.href = '?case=' + neighbor;
-    const card = caseLinks.get(neighbor);
-    const photo = cardImage(card) ?? caseDetails[neighbor]?.image;
-    const imageSlot = related.querySelector('.tile-image img');
-    if (photo) imageSlot.src = photo;
-    else imageSlot.parentElement.remove();
-    related.querySelector('h2').textContent = caseTitle(neighbor);
-    const tags = related.querySelector('small');
-    tags.textContent = card?.querySelector('small')?.textContent.trim() ?? caseDetails[neighbor]?.tags ?? '';
-    tags.hidden = !tags.textContent;
-  });
   return article;
 }
 

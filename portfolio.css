@@ -212,41 +212,6 @@ img { display: block; }
   font-size: var(--small-size);
 }
 .service-cta:hover { background: #323232; }
-.case-related {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--frame-gap);
-  margin-top: var(--frame-gap);
-}
-.case-related .tile {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: clamp(210px, 19.5vw, 320px);
-  background: #222;
-}
-.case-related .tile .tile-image { position: absolute; inset: 0; aspect-ratio: auto; }
-.case-related .tile-image img { width: 100%; height: 100%; object-fit: cover; }
-.case-related .tile-image::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(155deg, #0009, #0002 70%, #0008);
-  content: "";
-}
-.case-related .tile .copy {
-  width: min(290px, calc(100% - var(--content-inset) * 2));
-  max-width: none;
-  margin: var(--content-inset);
-  padding: 0;
-}
-.case-related .tile > small {
-  position: relative;
-  inset: auto;
-  max-width: none;
-  margin: 0 var(--content-inset) var(--content-inset);
-  padding: 0;
-  opacity: 1;
-}
 .case-cover { padding-top: calc(var(--header-inset) + var(--pill-height) + var(--case-header-gap)); min-height: var(--row-height); background: #111; color: var(--ink-inverse); }
 .case-cover .tile-image img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
 .case-cover:not(.drinks-cover, .case-cover-featured) .tile-image::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #000c, #0008 37%, transparent 78%); }
@@ -436,9 +401,6 @@ img { display: block; }
 }
 
 @media (max-width: 1279px) {
-  :root {
-    --project-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M8 5h11v11' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  }
   .layout { display: block; width: min(100%, var(--mobile-content-width)); margin-inline: auto; padding: max(var(--frame-gap), env(safe-area-inset-top)) max(var(--frame-gap), env(safe-area-inset-right)) calc(var(--mobile-nav-reserve) + env(safe-area-inset-bottom)) max(var(--frame-gap), env(safe-area-inset-left)); }
   .profile-panel { position: static; display: block; height: auto; overflow: visible; margin-bottom: var(--frame-gap); padding: var(--content-inset); }
   .profile-header { display: none; }
@@ -462,20 +424,10 @@ img { display: block; }
   a.tile[data-pointer]:is(:hover, :focus-visible) .tile-image { transform: none; }
   .smile-copy:is(:hover, :focus-visible) { opacity: 1; }
   .tile:where(:not(.case-cover-featured)) .copy { width: auto; max-width: none; margin: 0; padding: var(--content-inset); }
-  a.tile:not(:has(.tile-image)) .copy h2, .case-related .tile .copy h2 { padding-inline-end: 32px; }
+  a.tile:not(:has(.tile-image)) .copy h2 { padding-inline-end: 32px; }
   .tile:where(:not(.case-cover-featured)) .copy p { max-width: 48ch; }
   .tile:where(:not(.case-cover-featured)) > small { position: static; width: auto; max-width: none; padding: 0 var(--content-inset) var(--content-inset); font-size: var(--small-size); }
   .ai-badge, .ai-badge img { width: 29px; height: 29px; flex-basis: 29px; }
-  .case-related a.tile::after {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #111 var(--project-arrow) center / 17px no-repeat;
-    content: "";
-  }
   .collage .sticker img, .collage .sticker .behance-crop { transform: none; }
 
   .mobile-nav {
@@ -532,7 +484,6 @@ img { display: block; }
   .price-group, .process-steps { grid-template-columns: minmax(0, 1fr); }
   .price-list li { grid-template-columns: minmax(0, 1fr); }
   .price-list strong { text-align: left; }
-  .case-related .tile { min-height: 160px; }
   .case-intro { grid-template-columns: minmax(0, 1fr); }
   .case-gallery-four { --case-columns: 2; }
   .case-gallery-study, .case-gallery-pair.case-gallery-contain, .case-gallery-three.case-gallery-contain { --case-columns: 1; }
