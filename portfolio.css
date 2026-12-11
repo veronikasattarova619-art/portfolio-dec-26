@@ -218,7 +218,7 @@ img { display: block; }
   top: max(var(--header-inset), env(safe-area-inset-top));
   z-index: 3;
   height: 0;
-  margin-inline: var(--header-inset);
+  margin-inline: var(--content-inset);
 }
 .service-cta {
   display: inline-flex;
