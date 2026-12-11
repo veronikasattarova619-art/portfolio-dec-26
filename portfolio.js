@@ -29,22 +29,12 @@ document.addEventListener('pointermove', event => {
 document.addEventListener('pointerout', event => {
   if (!(event.relatedTarget instanceof Element) || !event.relatedTarget.closest('[data-pointer]')) hideCursor();
 });
-function updateReturnBackdrop() {
-  const button = projects.querySelector('.case-return .back');
-  if (!button) return;
-  const cover = projects.querySelector('.case-cover');
-  const overContent = cover.getBoundingClientRect().bottom < button.getBoundingClientRect().bottom;
-  button.classList.toggle('is-over-content', overContent);
-}
-
 window.addEventListener('scroll', () => {
-  updateReturnBackdrop();
   if (cursor.hidden) return;
   const x = parseFloat(cursor.style.left);
   const y = parseFloat(cursor.style.top);
   showCursor(document.elementFromPoint(x, y)?.closest('[data-pointer]'), x, y);
 }, { passive: true, capture: true });
-window.addEventListener('resize', updateReturnBackdrop);
 window.addEventListener('blur', hideCursor);
 window.addEventListener('pagehide', hideCursor);
 mobileLayout.addEventListener('change', hideCursor);
