@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
   <link rel="stylesheet" href="tokens.css?v=2">
-  <link rel="stylesheet" href="portfolio.css?v=case-cleanup">
-  <script defer src="portfolio.js?v=case-cleanup"></script>
+  <link rel="stylesheet" href="portfolio.css?v=rounded-scroll">
+  <script defer src="portfolio.js?v=rounded-scroll"></script>
 </head>
 <body>
+  <div class="mobile-scroll-frame scroll-frame">
   <div class="layout">
     <aside class="profile-panel" aria-label="О дизайнере">
       <header class="profile-header">
@@ -60,6 +61,11 @@
       </section>
     </aside>
 
+    <div class="project-panel">
+      <div class="case-return" hidden>
+        <a class="pill-button back" href="index.html#projects" data-projects-home><img src="assets/var5/case-imgEllipse5063.svg" alt="">Все проекты</a>
+      </div>
+      <div class="project-scroll-frame scroll-frame">
     <main id="projects" class="projects" aria-label="Проекты" tabindex="0">
       <div class="project-feed">
       <a class="feed-card feed-drinks" href="?case=drinks" aria-labelledby="feed-title-drinks">
@@ -175,6 +181,9 @@
       </a>
       </div>
     </main>
+      </div>
+    </div>
+  </div>
   </div>
 
   <nav class="mobile-nav" aria-label="Разделы портфолио">
@@ -191,9 +200,6 @@
 
   <template id="case-template">
     <article class="case-view">
-      <div class="case-return">
-          <a class="pill-button back" href="index.html#projects" data-projects-home><img src="assets/var5/case-imgEllipse5063.svg" alt="">Все проекты</a>
-      </div>
       <header class="tile case-cover">
         <div class="tile-image"><img alt=""></div>
         <div class="copy"><h1></h1><p></p></div>

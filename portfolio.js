@@ -1,7 +1,19 @@
 const projects = document.querySelector('.projects');
+const layout = document.querySelector('.layout');
+const caseReturn = document.querySelector('.case-return');
 const cursor = document.querySelector('.cursor');
 const cursorLabel = cursor.querySelector('span');
 const mobileLayout = window.matchMedia('(max-width: 1279px)');
+
+// Align the corner masks with the content edge, including with a classic scrollbar.
+const scrollFrameObserver = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    const gutter = target.offsetWidth - target.clientWidth;
+    target.parentElement.style.setProperty('--scrollbar-gutter-width', gutter + 'px');
+  }
+});
+scrollFrameObserver.observe(layout);
+scrollFrameObserver.observe(projects);
 
 function hideCursor() {
   cursor.hidden = true;
@@ -182,6 +194,9 @@ function renderRoute(route) {
   activeRoute = route;
   document.body.classList.toggle('is-subpage', Boolean(route));
   const section = sections.get(route);
+  const isCase = Boolean(route && !section);
+  document.body.classList.toggle('is-case', isCase);
+  caseReturn.hidden = !isCase;
   const activeSection = section ? route : 'projects';
   for (const link of sectionLinks) {
     if (link.dataset.section === activeSection) link.setAttribute('aria-current', 'page');
@@ -210,13 +225,8 @@ function focusRoute(target) {
   target.focus({ preventScroll: true });
 }
 
-function currentScroll() {
-  return mobileLayout.matches ? window.scrollY : projects.scrollTop;
-}
-
-function scrollToPosition(top) {
-  if (mobileLayout.matches) window.scrollTo(0, top);
-  else projects.scrollTop = top;
+function scrollContainer() {
+  return mobileLayout.matches && caseReturn.hidden ? layout : projects;
 }
 
 document.addEventListener('click', event => {
@@ -236,7 +246,7 @@ document.addEventListener('click', event => {
     return;
   }
   if (route !== activeRoute) {
-    const scroll = currentScroll();
+    const scroll = scrollContainer().scrollTop;
     const opensCase = Object.hasOwn(caseDetails, route);
     const opensFromProjects = opensCase && !activeRoute;
     scrollPositions.set(activeEntry, scroll);
@@ -252,11 +262,11 @@ document.addEventListener('click', event => {
     }, '', url);
     focusRoute(renderRoute(route));
   }
-  scrollToPosition(0);
+  scrollContainer().scrollTop = 0;
 });
 
 window.addEventListener('popstate', event => {
-  scrollPositions.set(activeEntry, currentScroll());
+  scrollPositions.set(activeEntry, scrollContainer().scrollTop);
   activeEntry = event.state?.portfolioEntry;
   if (!activeEntry) {
     activeEntry = crypto.randomUUID();
@@ -266,7 +276,7 @@ window.addEventListener('popstate', event => {
   const focusTarget = renderRoute(route);
   const projectCard = !route && caseLinks.get(event.state?.portfolioProjectCard);
   focusRoute(projectCard || focusTarget);
-  scrollToPosition(scrollPositions.get(activeEntry) ?? event.state?.portfolioScroll ?? 0);
+  scrollContainer().scrollTop = scrollPositions.get(activeEntry) ?? event.state?.portfolioScroll ?? 0;
 });
 
 renderRoute(routeFor(new URL(location.href)));
