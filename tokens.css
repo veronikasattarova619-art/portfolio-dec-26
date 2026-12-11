@@ -23,6 +23,8 @@
   --mobile-nav-bottom: 12px;
   --mobile-nav-gutter: 8px;
   --mobile-nav-padding: 4px;
+  --mobile-tab-padding-inline: 12px;
+  --mobile-tab-padding-block: 8px;
   --mobile-nav-reserve: 92px;
 
   /* Typography */
@@ -33,6 +35,9 @@
   --title-section: calc(1.5rem + var(--text-growth));
   --title-page: calc(2rem + var(--text-growth));
   --mobile-nav-size: .75rem;
+  --case-reading-width: 54ch;
+  --case-lead-width: 48ch;
+  --case-min-column: 38ch;
   --leading-body: 1.5;
   --leading-label: 1.35;
   --leading-title: 1.2;
@@ -53,9 +58,9 @@
   --nav-text: #555;
   --nav-active-bg: #f0f0f0;
   --nav-active-text: #111;
-  --mobile-nav-bg: #f7f7f7;
-  --mobile-nav-active: #111;
-  --mobile-nav-contact: #245caa;
+  --mobile-nav-bg: #000;
+  --mobile-nav-active: #242424;
+  --mobile-nav-contact: #a6c8ff;
   --media-placeholder: #f3f2ef;
 
   /* Hover and glass */
@@ -76,7 +81,7 @@
 @media (max-width: 1279px) {
   :root {
     --title-page: 1.75rem;
-    --content-inset: 20px;
+    --content-inset: 32px;
     --header-inset: 16px;
     --feed-inset: 20px;
   }

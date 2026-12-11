@@ -277,7 +277,7 @@ img { display: block; }
 .case-cover-featured .copy h1 { color: var(--ink-inverse); }
 .case-cover-featured .copy p {
   margin-top: 10px;
-  max-width: 46ch;
+  max-inline-size: var(--case-lead-width);
   font: var(--body-size)/var(--leading-body) var(--body-font);
   text-wrap: pretty;
 }
@@ -298,9 +298,13 @@ img { display: block; }
   background: var(--surface);
   padding: var(--content-inset);
 }
-.case-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px var(--case-column-gap); }
+.case-intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--case-min-column)), 1fr));
+  gap: 22px var(--case-column-gap);
+}
+.case-text { max-inline-size: var(--case-reading-width); }
 .case-text p { margin-top: 12px; line-height: var(--leading-body); }
-.case-section .case-text { width: calc((100% - var(--case-column-gap)) / 2); }
 .case-section {
   margin-top: var(--case-section-gap);
   padding-top: var(--case-section-gap);
@@ -439,7 +443,7 @@ img { display: block; }
   .profile-panel { position: static; display: block; height: auto; overflow: visible; margin-bottom: var(--frame-gap); padding: var(--content-inset); }
   .profile-header { display: none; }
   .intro { width: auto; }
-  .collage { height: 154px; }
+  .collage { height: 154px; margin-inline: 0; left: 50%; transform: translateX(-50%); }
   .profile-sticker .sticker-part::before { inset: calc((100% - 44px) / 2) calc((100% - 44px) / 2); }
   .profile-sticker .sticker-part::after { display: none; }
   .profile-sticker.deep { --x: 25px; --y: 9px; }
@@ -487,7 +491,7 @@ img { display: block; }
     padding: var(--mobile-nav-padding);
     border-radius: var(--pill-radius);
     background: var(--mobile-nav-bg);
-    color: var(--ink);
+    color: var(--ink-inverse);
     box-shadow: 0 0 0 1px #00000014, 0 4px 16px #0003;
     font: 600 var(--mobile-nav-size)/1.2 var(--body-font);
   }
@@ -496,7 +500,7 @@ img { display: block; }
     place-items: center;
     min-width: 44px;
     min-height: var(--pill-height);
-    padding: 4px 7px;
+    padding: var(--mobile-tab-padding-block) var(--mobile-tab-padding-inline);
     border-radius: var(--pill-radius);
     text-align: center;
   }
@@ -511,7 +515,6 @@ img { display: block; }
   .case-cover-featured > .tile-image { position: absolute; aspect-ratio: auto; }
   .case-cover-featured .tile-image img { object-position: 72% center; }
   .case-cover-featured .copy { width: auto; padding: 0; }
-  .case-cover-featured .copy p { max-width: 30ch; }
   .case-cover-featured > small { padding: 0; }
 }
 @media (max-width: 560px) {
@@ -520,7 +523,6 @@ img { display: block; }
   .price-list strong { text-align: left; }
   .case-related .tile { min-height: 160px; }
   .case-intro { grid-template-columns: minmax(0, 1fr); }
-  .case-section .case-text { width: auto; }
   .case-gallery-four { --case-columns: 2; }
   .case-gallery-study, .case-gallery-pair.case-gallery-contain, .case-gallery-three.case-gallery-contain { --case-columns: 1; }
 }
