@@ -151,7 +151,7 @@ img { display: block; }
 .sticker:is(:hover, :focus-visible) .behance-crop img { transform: none; }
 .sticker:hover .sticker-part::after { content: ""; transform: translateY(-9px) rotate(5deg); }
 .sticker:focus-visible .sticker-part { outline: 2px solid var(--focus-color); outline-offset: 3px; border-radius: 8px; }
-.sticker-name, .mobile-nav { display: none; }
+.sticker-name, .mobile-dock { display: none; }
 
 .deep { --x: 54px; --y: 17px; --w: 26.63px; --h: 26.63px; --r: -15deg; --layer: 3; }
 .deep img { border: 1px solid #fff; border-radius: 8px; box-shadow: 0 1px 2px #0003; }
@@ -478,7 +478,7 @@ img { display: block; }
   }
   .collage .sticker img, .collage .sticker .behance-crop { transform: none; }
 
-  .mobile-nav {
+  .mobile-dock {
     position: fixed;
     z-index: 4;
     bottom: calc(var(--mobile-nav-bottom) + env(safe-area-inset-bottom));
@@ -486,9 +486,23 @@ img { display: block; }
     right: max(var(--mobile-nav-gutter), env(safe-area-inset-right));
     display: flex;
     align-items: center;
+    gap: var(--frame-gap);
     width: max-content;
     max-width: calc(100% - max(var(--mobile-nav-gutter), env(safe-area-inset-left)) - max(var(--mobile-nav-gutter), env(safe-area-inset-right)));
     margin-inline: auto;
+  }
+  .mobile-back {
+    display: none;
+    flex: 0 0 var(--pill-height);
+    padding: 0;
+  }
+  .mobile-back img { flex-basis: 16px; width: 16px; height: 16px; }
+  body:has(.case-view) .mobile-back { display: inline-flex; }
+  body:has(.case-view) .mobile-nav [data-projects-home] { display: none; }
+  .mobile-nav {
+    display: flex;
+    align-items: center;
+    min-width: 0;
     padding: var(--mobile-nav-padding);
     border-radius: var(--pill-radius);
     background: var(--mobile-nav-bg);
@@ -516,7 +530,8 @@ img { display: block; }
   .mobile-nav a[aria-current] { background: var(--mobile-nav-active); color: var(--ink-inverse); }
   .mobile-nav .mobile-contact { color: var(--mobile-nav-contact); }
   .is-subpage .profile-panel { display: none; }
-  .case-cover { min-height: 0; }
+  .case-return { display: none; }
+  .case-cover { min-height: 0; padding-block-start: var(--content-inset); }
   .case-cover:not(.case-cover-featured) .tile-image::after { display: none; }
   .case-cover .tile-image img { object-position: center; }
   .case-cover.sticker-cover .tile-image img { left: 0; right: 0; width: 100%; }
