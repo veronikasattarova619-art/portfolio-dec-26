@@ -652,7 +652,7 @@ body:not(.is-subpage) .profile-panel { border-radius: 20px; }
 }
 .feed-card:focus-visible { outline: 0; }
 .feed-card:focus-visible .feed-info { box-shadow: inset 0 0 0 2px #4d88db; opacity: 1; }
-@media (hover: hover) {
+@media (any-hover: hover) {
   .feed-card:hover .feed-info { opacity: 1; }
 }
 .feed-info h2 {
@@ -668,14 +668,8 @@ body:not(.is-subpage) .profile-panel { border-radius: 20px; }
   text-underline-offset: .18em;
 }
 
-@media (min-width: 1280px) and (hover: hover) {
-  .feed-info h2 { padding-inline-end: 46px; }
-}
-
 @media (max-width: 1279px) {
   .project-feed { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
-}
-@media (max-width: 1279px), (hover: none) {
   .feed-card { --feed-inset: 20px; }
   .feed-info {
     position: relative;
@@ -693,7 +687,8 @@ body:not(.is-subpage) .profile-panel { border-radius: 20px; }
 }
 
 .feed-glass { display: none; }
-@media (min-width: 1280px) and (hover: hover) {
+@media (min-width: 1280px) {
+  .feed-info h2 { padding-inline-end: 46px; }
   .feed-card .feed-arrow { display: none; }
   .feed-glass {
     position: absolute;
