@@ -1,0 +1,83 @@
+/* Shared design settings. See DESIGN-TOKENS.md for the name and role of each variable. */
+:root {
+  /* Layout and geometry */
+  --frame-gap: 3px;
+  --content-inset: clamp(36px, 2.5vw, 52px);
+  --header-inset: 24px;
+  --panel-width: clamp(544px, 544px + (100vw - 1440px) * .12, 650px);
+  --mobile-content-width: 648px;
+  --card-radius: 20px;
+  --pill-radius: 999px;
+  --pill-height: 44px;
+  --pill-padding: 16px;
+  --pill-icon-gap: 7px;
+  --pill-icon-size: 12px;
+  --row-height: clamp(400px, 400px + (100vw - 1440px) * .15, 520px);
+  --feed-ratio: 440 / 314;
+  --feed-inset: clamp(20px, 2.08vw, 36px);
+  --feed-mobile-gap: 32px;
+  --case-column-gap: clamp(20px, 3vw, 48px);
+  --case-section-gap: clamp(30px, 4vw, 62px);
+  --case-image-gap: var(--frame-gap);
+  --case-header-gap: 18px;
+  --mobile-nav-bottom: 12px;
+  --mobile-nav-gutter: 8px;
+  --mobile-nav-padding: 4px;
+  --mobile-nav-reserve: 92px;
+
+  /* Typography */
+  --body-font: "PT Root UI", Arial, sans-serif;
+  --body-size: calc(1rem + var(--text-growth));
+  --small-size: calc(.875rem + var(--text-growth));
+  --title-small: calc(1.25rem + var(--text-growth));
+  --title-section: calc(1.5rem + var(--text-growth));
+  --title-page: calc(2rem + var(--text-growth));
+  --mobile-nav-size: .75rem;
+  --leading-body: 1.5;
+  --leading-label: 1.35;
+  --leading-title: 1.2;
+  --type-growth: clamp(0px, (100vw - 1920px) * .005, 3px);
+  --text-growth: 0px;
+
+  /* Color */
+  --canvas: #000000;
+  --surface: #fff;
+  --ink: #252525;
+  --ink-inverse: #fff;
+  --muted: #18181a80;
+  --date-color: #666;
+  --accent: #4d88db;
+  --focus-color: #5997eb;
+  --pill-bg: #000;
+  --pill-hover: #262626;
+  --nav-text: #555;
+  --nav-active-bg: #f0f0f0;
+  --nav-active-text: #111;
+  --mobile-nav-bg: #f7f7f7;
+  --mobile-nav-active: #111;
+  --mobile-nav-contact: #245caa;
+  --media-placeholder: #f3f2ef;
+
+  /* Hover and glass */
+  --feed-hover-overlay: linear-gradient(#0009, transparent), #0000004d;
+  --feed-glass-size: 42px;
+  --feed-glass-fill: linear-gradient(145deg, rgb(255 255 255 / 16%), rgb(255 255 255 / 5%) 70%);
+  --feed-glass-effect: blur(6px) saturate(115%);
+  --feed-glass-rim: conic-gradient(from 0deg, #fff2 0deg, #fff1 45deg, #fffc 130deg, #fff2 182deg, #fff1 228deg, #fffe 308deg, #fff2 360deg);
+  --feed-hover-duration: .16s;
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --text-growth: min(3px, 1px + var(--type-growth));
+  }
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --title-page: 1.75rem;
+    --content-inset: 20px;
+    --header-inset: 16px;
+    --feed-inset: 20px;
+  }
+}
