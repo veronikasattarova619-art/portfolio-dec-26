@@ -17,7 +17,7 @@
   --feed-inset: clamp(20px, 2.08vw, 36px);
   --feed-mobile-gap: 32px;
   --case-column-gap: clamp(20px, 3vw, 48px);
-  --case-section-gap: clamp(30px, 4vw, 62px);
+  --case-section-gap: clamp(30px, 4vw, 40px);
   --case-image-gap: var(--frame-gap);
   --case-header-gap: 18px;
   --mobile-nav-bottom: 12px;
