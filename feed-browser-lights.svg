@@ -1,0 +1,54 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13" height="3" viewBox="0 0 13 3" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Core / Traffic Lights (Big Sur)">
+<g id="close">
+<g filter="url(#filter0_i_0_84)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 3C2.32843 3 3 2.32843 3 1.5C3 0.671573 2.32843 0 1.5 0C0.671573 0 0 0.671573 0 1.5C0 2.32843 0.671573 3 1.5 3Z" fill="#EE6A5F"/>
+</g>
+<path d="M1.5 0.0625C2.29391 0.0625 2.9375 0.706091 2.9375 1.5C2.9375 2.29391 2.29391 2.9375 1.5 2.9375C0.706091 2.9375 0.0625 2.29391 0.0625 1.5C0.0625 0.706091 0.706091 0.0625 1.5 0.0625Z" stroke="#CE5347" stroke-width="0.125"/>
+</g>
+<g id="minimize">
+<g filter="url(#filter1_i_0_84)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.5 3C7.32843 3 8 2.32843 8 1.5C8 0.671573 7.32843 0 6.5 0C5.67157 0 5 0.671573 5 1.5C5 2.32843 5.67157 3 6.5 3Z" fill="#F5BD4F"/>
+</g>
+<path d="M6.5 0.0625C7.29391 0.0625 7.9375 0.706091 7.9375 1.5C7.9375 2.29391 7.29391 2.9375 6.5 2.9375C5.70609 2.9375 5.0625 2.29391 5.0625 1.5C5.0625 0.706091 5.70609 0.0625 6.5 0.0625Z" stroke="#D6A243" stroke-width="0.125"/>
+</g>
+<g id="fullscreen">
+<g filter="url(#filter2_i_0_84)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 3C12.3284 3 13 2.32843 13 1.5C13 0.671573 12.3284 0 11.5 0C10.6716 0 10 0.671573 10 1.5C10 2.32843 10.6716 3 11.5 3Z" fill="#61C454"/>
+</g>
+<path d="M11.5 0.0625C12.2939 0.0625 12.9375 0.706091 12.9375 1.5C12.9375 2.29391 12.2939 2.9375 11.5 2.9375C10.7061 2.9375 10.0625 2.29391 10.0625 1.5C10.0625 0.706091 10.7061 0.0625 11.5 0.0625Z" stroke="#58A942" stroke-width="0.125"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_0_84" x="0" y="0" width="3" height="3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.75"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.92549 0 0 0 0 0.427451 0 0 0 0 0.384314 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_84"/>
+</filter>
+<filter id="filter1_i_0_84" x="5" y="0" width="3" height="3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.75"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.960784 0 0 0 0 0.768627 0 0 0 0 0.317647 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_84"/>
+</filter>
+<filter id="filter2_i_0_84" x="10" y="0" width="3" height="3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.75"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.407843 0 0 0 0 0.8 0 0 0 0 0.345098 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_84"/>
+</filter>
+</defs>
+</svg>

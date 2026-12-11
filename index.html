@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
-  <link rel="stylesheet" href="portfolio.css?v=mobile-project-covers">
-  <script defer src="portfolio.js?v=panel-insets"></script>
+  <link rel="stylesheet" href="portfolio.css?v=project-feed">
+  <script defer src="portfolio.js?v=project-feed"></script>
 </head>
 <body>
   <div class="layout">
@@ -60,62 +60,110 @@
     </aside>
 
     <main id="projects" class="projects" aria-label="Проекты" tabindex="0">
-      <a class="tile hero dark" href="?case=drinks" data-pointer>
-        <div class="tile-image"><img class="hero-photo" src="assets/var5/home-imgRectangle34624171.png" alt=""></div>
-        <div class="copy" style="--copy:234px"><h2>Квас Drinks Collection</h2><p>Разработала концепт упаковки кваса для HT Reviews, вдохновлённый рыцарскими турнирами.</p></div>
-        <small class="tags-with-badge"><span class="ai-badge"><img src="assets/var5/home-imgVector1.svg" alt=""><span>AI</span></span><span>2026 · Упаковка · ИИ-фотосессия</span></small>
+      <div class="project-feed">
+      <a class="feed-card feed-drinks" href="?case=drinks" aria-labelledby="feed-title-drinks">
+        <div class="feed-art">
+          <img class="feed-photo" src="feed-drinks.webp" alt="" decoding="async">
+          <span class="feed-ai"><img src="feed-ai.svg" alt=""><span>AI</span></span>
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-drinks">Квас Drinks Collection</h2>
+          <small>2026 · Упаковка · ИИ-фотосессия</small>
+          <p>Концепт упаковки кваса для HT Reviews в эстетике рыцарского турнира. Придумала образы четырёх вкусов, разработала упаковку и создала иллюстрации и имиджевые сцены с помощью нейросетей.</p>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
       </a>
-
-      <div class="pair yuma-pair">
-        <section class="tile yuma" aria-label="YUMAPOS">
-          <div class="copy" style="--copy:337px"><h2>YUMAPOS</h2><p>Проектирую интерфейсы и развиваю дизайн-систему продуктов для ресторанного бизнеса. Обновляю фирменный стиль, сайт и маркетинговые материалы.</p></div>
-          <div class="yuma-stickers" aria-label="Кейсы YUMAPOS">
-            <a class="sticker brand" href="?case=brand" data-pointer="Обновление брендбука" aria-label="Обновление брендбука">
-              <span class="sticker-part pantone"><img src="assets/var5/home-imgImage48.png" alt=""></span>
-              <span class="sticker-part component"><img src="assets/var5/home-imgImage402.png" alt=""></span>
-              <span class="sticker-name">Обновление брендбука</span>
-            </a>
-            <a class="sticker tilda" href="?case=tilda" data-pointer="Обновления сайта на Tilda" aria-label="Обновления сайта на Tilda">
-              <span class="sticker-part"><img src="assets/var5/home-imgImage412.png" alt=""></span>
-              <span class="sticker-name">Обновления сайта на Tilda</span>
-            </a>
-          </div>
-          <small>Ноябрь 2024 — наст.</small>
-        </section>
-        <a class="tile back-office" href="?case=back-office" data-pointer>
-          <div class="tile-image"><img class="office-photo" loading="lazy" src="assets/var5/home-imgRectangle34624185.webp" alt=""></div>
-          <div class="copy" style="--copy:295px"><h2>Редизайн бэк-офиса</h2><p>Обновила визуальный язык бэк-офиса Yumapos и собрала всё в компоненты, состояния, семантическую палитру и гайды по применению.</p></div>
-          <small style="--tags:175px">2025 · Интерфейс · Дизайн-система</small>
-        </a>
-      </div>
-
-      <a class="tile game" href="?case=game" data-pointer>
-        <div class="tile-image"><img class="game-photo" loading="lazy" src="assets/var5/home-imgRectangle34624174.png" alt=""></div>
-        <div class="copy" style="--copy:298px"><h2>Настольная игра «Ценный путь»</h2><p>Корпоративная игра для «Ленстройтреста». В команде TSQ Consulting работала над визуальной концепцией игровых карт и подготовкой материалов к печати.</p></div>
-        <small>2024 · Графический дизайн · Полиграфия</small>
+      <a class="feed-card feed-game" href="?case=game" aria-labelledby="feed-title-game">
+        <div class="feed-art">
+          <img class="feed-photo" src="feed-game.webp" alt="" decoding="async">
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-game">Настольная игра «Ценный путь»</h2>
+          <small>2024 · Графический дизайн · Полиграфия</small>
+          <p>В команде TSQ Consulting разработала визуальную концепцию карточек корпоративной игры для «Ленстройтреста» и подготовила материалы к печати.</p>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
       </a>
-
-      <div class="pair smile">
-        <a class="tile dark smile-copy" href="?case=smile" data-pointer>
-          <div class="copy" style="--copy:346px"><h2>Сайт агентства «СМАИЛ»</h2><p>Разработала визуальный стиль сайта агентства интернет-рекламы, создала изображения и собрала сайт на Tilda.</p></div>
+      <a class="feed-card feed-tilda" href="?case=tilda" aria-labelledby="feed-title-tilda">
+        <div class="feed-art">
+          <video class="feed-video" src="feed-yuma.mp4" poster="feed-yuma.webp" preload="none" muted loop playsinline aria-hidden="true"></video>
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-tilda">Сайт YUMAPOS</h2>
           <small>2026 · Веб-дизайн · Tilda</small>
-        </a>
-        <a class="tile image-tile" href="?case=smile" data-pointer aria-hidden="true" tabindex="-1">
-          <div class="tile-image"><img class="smile-photo" loading="lazy" src="assets/var5/home-imgRectangle34624183.png" alt=""></div>
-        </a>
-      </div>
-
-      <div class="pair end">
-        <a class="tile dark eco" href="?case=eco" data-pointer>
-          <div class="tile-image"><img class="eco-photo" loading="lazy" src="assets/var5/home-imgRectangle34624180.png" alt=""></div>
-          <div class="copy" style="--copy:290px"><h2>Лендинг Eco Fruits</h2><p>Конкурсный концепт лендинга для бренда натуральных соков. Получила за него приз от канала @dsgn_wow.</p></div>
+          <p>Обновила главную страницу, страницу приложения для кухни и общий хэдер. Спроектировала и собрала адаптивные страницы на Tilda.</p>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
+      </a>
+      <a class="feed-card feed-back-office" href="?case=back-office" aria-labelledby="feed-title-back-office">
+        <div class="feed-art">
+          <img class="feed-photo" src="feed-office.webp" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-back-office">Редизайн бэк-офиса YUMAPOS</h2>
+          <small>2025 · Интерфейс · Дизайн-система</small>
+          <p>Обновила интерфейсы бэк-офиса YUMAPOS. Собрала компоненты и состояния, разработала семантическую палитру и описала правила их применения.</p>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
+      </a>
+      <a class="feed-card feed-smile" href="?case=smile" aria-labelledby="feed-title-smile">
+        <div class="feed-art">
+          <img class="feed-photo" src="feed-smile.webp" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-smile">Сайт агентства «СМАИЛ»</h2>
+          <small>2026 · Веб-дизайн · Tilda</small>
+          <p>Разработала визуальный стиль сайта агентства интернет-рекламы, создала изображения и собрала адаптивный лендинг на Tilda.</p>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
+      </a>
+      <a class="feed-card feed-zil" href="https://www.behance.net/gallery/207486669/zil-onlajn-muzej-legendarnogo-avtokoncerna" aria-labelledby="feed-title-zil feed-destination-zil">
+        <div class="feed-art">
+          <img class="feed-photo" src="feed-zil.webp" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-zil">ЗИЛ — онлайн-музей</h2>
+          <small>Продуктовый дизайн</small>
+          <span class="feed-destination" id="feed-destination-zil">Смотреть на Behance</span>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
+      </a>
+      <a class="feed-card feed-studyspace" href="?case=studyspace" aria-labelledby="feed-title-studyspace">
+        <div class="feed-art">
+          <img class="feed-backdrop" src="feed-study-bg.webp" alt="" loading="lazy" decoding="async">
+          <div class="feed-browser" aria-hidden="true">
+            <div class="feed-browser-bar">
+              <img src="feed-browser-lights.svg" alt="">
+              <span><img src="feed-browser-lock.svg" alt="">little-corner-study.vercel.app</span>
+            </div>
+            <img class="feed-browser-screen" src="feed-study-screen.webp" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-studyspace">Studyspace — планер обучения</h2>
           <small>2024 · Веб-дизайн · Концепция</small>
-        </a>
-        <a class="tile study" href="?case=studyspace" data-pointer>
-          <div class="tile-image"><img class="study-photo" loading="lazy" src="assets/var5/home-imgRectangle34624181.png" alt=""></div>
-          <div class="copy" style="--copy:298px"><h2>Studyspace —<br> планер обучения</h2><p>Создала личный планер, в котором можно собрать курсы в одном месте, увидеть следующий урок и отмечать пройденные.</p></div>
+          <p>Создала личный планер, в котором можно собрать курсы в одном месте, увидеть следующий урок и отмечать пройденные.</p>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
+      </a>
+      <a class="feed-card feed-eco" href="?case=eco" aria-labelledby="feed-title-eco">
+        <div class="feed-art">
+          <img class="feed-backdrop" src="feed-eco-bg.webp" alt="" loading="lazy" decoding="async">
+          <div class="feed-browser" aria-hidden="true">
+            <div class="feed-browser-bar">
+              <img src="feed-browser-lights.svg" alt="">
+              <span><img src="feed-browser-lock.svg" alt="">Eco Fruits</span>
+            </div>
+            <img class="feed-browser-screen" src="feed-eco-screen.webp" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="feed-info">
+          <h2 id="feed-title-eco">Лендинг Eco Fruits</h2>
           <small>2024 · Веб-дизайн · Концепция</small>
-        </a>
+          <p>Конкурсный концепт лендинга для бренда натуральных соков. Получила за него приз от канала @dsgn_wow.</p>
+          <img class="feed-arrow" src="feed-open.svg" alt="">
+        </div>
+      </a>
       </div>
     </main>
   </div>
