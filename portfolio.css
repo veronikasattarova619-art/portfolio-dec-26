@@ -89,8 +89,8 @@ img { display: block; }
   margin-bottom: 5px;
   font: var(--body-size)/var(--leading-body) var(--body-font);
 }
-.role h3 { color: var(--muted); font: inherit; }
-.role-dates { color: #4d88db; }
+.role h3 { color: #4d88db; font: inherit; }
+.role-dates { color: #666; }
 .role p { font-size: var(--small-size); line-height: var(--leading-body); }
 .separator { width: 100%; height: 1px; margin: 14px 0; }
 
@@ -507,16 +507,32 @@ img { display: block; }
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 2px;
+    width: max-content;
+    max-width: calc(100% - max(8px, env(safe-area-inset-left)) - max(8px, env(safe-area-inset-right)));
     padding: 4px;
   }
-  .mobile-nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 999px; white-space: nowrap; }
+  .mobile-nav a {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    min-width: 44px;
+    min-height: 48px;
+    border-radius: 999px;
+    text-align: center;
+  }
+  .mobile-nav a[data-section] {
+    gap: 3px;
+    padding: 5px 4px;
+    font-size: .6875rem;
+    font-weight: 500;
+    line-height: 1.15;
+  }
   .mobile-nav a[aria-current] { background: #fff; color: #111; }
-  .mobile-nav a span { display: none; }
-  .mobile-nav img { filter: brightness(0) invert(1); }
+  .mobile-nav img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
   .mobile-nav a[aria-current] img { filter: none; }
-  .mobile-nav .mobile-contact { padding: 0 14px; }
+  .mobile-nav .mobile-contact { padding: 0 6px; font-size: var(--small-size); }
   .is-subpage .profile-panel { display: none; }
   .case-cover { min-height: 0; }
   .case-cover .tile-image::after { display: none; }
@@ -539,11 +555,6 @@ img { display: block; }
   .case-gallery-four { --case-columns: 2; }
   .case-gallery-study, .case-gallery-pair.case-gallery-contain, .case-gallery-three.case-gallery-contain { --case-columns: 1; }
   .case-gallery-square img { border-radius: 10px; }
-}
-@media (min-width: 454px) and (max-width: 1279px) {
-  .mobile-nav a { padding: 0 13px; }
-  .mobile-nav a span { display: block; }
-  .mobile-nav img { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticker-part img, .behance-crop, a.tile[data-pointer] .tile-image, .smile-copy { transition: none; }
