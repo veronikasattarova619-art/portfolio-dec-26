@@ -657,7 +657,7 @@ body:not(.is-subpage) .profile-panel { border-radius: 20px; }
   align-items: flex-start;
   padding: var(--feed-inset);
   border-radius: 20px;
-  background: linear-gradient(#000, transparent) top / 100% 148px no-repeat, #0000004d;
+  background: linear-gradient(#0009, transparent), #0000004d;
   color: #fff;
   opacity: 0;
   transition: opacity .16s ease;
@@ -679,6 +679,12 @@ body:not(.is-subpage) .profile-panel { border-radius: 20px; }
   font-size: var(--body-size);
   text-decoration: underline;
   text-underline-offset: .18em;
+}
+
+@media (min-width: 1280px) and (hover: hover) {
+  .feed-info h2 { padding-inline-end: 46px; }
+  .feed-info h2, .feed-info small { text-box: trim-both cap alphabetic; }
+  .feed-info small { margin-top: 17px; }
 }
 
 @media (max-width: 1279px) {
