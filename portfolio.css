@@ -282,6 +282,7 @@ img { display: block; }
 }
 .case-text { max-inline-size: var(--case-reading-width); }
 .case-text p { margin-top: 12px; line-height: var(--leading-body); }
+.case-text h3 { margin-top: 24px; font-size: var(--body-size); }
 .case-section {
   margin-top: var(--case-section-gap);
   padding-top: var(--case-section-gap);
