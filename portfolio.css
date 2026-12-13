@@ -288,7 +288,7 @@ img { display: block; }
   padding-top: var(--case-section-gap);
   border-top: 1px solid #25252520;
 }
-@container case-body (min-width: calc(84ch + 48px)) {
+@container case-body (min-width: calc(76ch + 48px)) {
   .case-content, .case-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-content > :is(figure, video, .case-gallery, .case-video),
   .case-section:has(.case-steps, figure, video, .case-gallery) { grid-column: 1 / -1; }
