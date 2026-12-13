@@ -175,8 +175,8 @@ function renderCase(caseId) {
   cover.querySelector('small').hidden = !tags;
   if (image) cover.querySelector('.tile-image img').src = image;
   else cover.querySelector('.tile-image').remove();
-  const body = article.querySelector('.case-body');
-  body.querySelector('.case-task p').textContent = detail.task ?? description ?? '';
+  const content = article.querySelector('.case-content');
+  content.querySelector('.case-task p').textContent = detail.task ?? description ?? '';
   const solution = article.querySelector('.case-solution');
   if (detail?.solution) {
     for (const text of detail.solution.split('\n\n')) {
@@ -187,7 +187,7 @@ function renderCase(caseId) {
     solution.hidden = false;
   }
   if (detail?.story) {
-    body.append(document.querySelector(detail.story).content.cloneNode(true));
+    content.append(document.querySelector(detail.story).content.cloneNode(true));
   }
 
   return article;
