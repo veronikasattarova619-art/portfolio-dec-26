@@ -290,11 +290,25 @@ img { display: block; }
 }
 @container case-body (min-width: calc(76ch + 48px)) {
   .case-content, .case-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-content { position: relative; }
   .case-content > :is(figure, video, .case-gallery, .case-video),
   .case-section:has(.case-steps, figure, video, .case-gallery) { grid-column: 1 / -1; }
+  .case-content > .case-section { border-top-color: transparent; }
+  /* Use the section's vertical position and the full grid's inline edges. */
+  .case-content > .case-section::before {
+    position: absolute;
+    inset-inline: 0;
+    block-size: 1px;
+    transform: translateY(calc(-1 * var(--case-section-gap) - 1px));
+    background: color-mix(in srgb, var(--ink) 12.5%, var(--surface));
+    content: "";
+  }
   .case-solution[hidden] + .case-section:not(:has(figure, video, .case-gallery, .case-steps)) {
     padding-top: 0;
     border-top: 0;
+  }
+  .case-solution[hidden] + .case-section:not(:has(figure, video, .case-gallery, .case-steps))::before {
+    content: none;
   }
 }
 .case-gallery, .case-feature { margin-top: 18px; }
