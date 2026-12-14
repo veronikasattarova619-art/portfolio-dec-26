@@ -165,6 +165,7 @@ function renderCase(caseId) {
   const cover = article.querySelector('.case-cover');
   if (detail?.story) cover.classList.add('case-cover-featured');
   if (caseId === 'drinks') cover.classList.add('drinks-cover');
+  if (caseId === 'game') cover.classList.add('game-cover');
   cover.querySelector('h1').textContent = title;
   cover.querySelector('p').textContent = description ?? '';
   cover.querySelector('p').hidden = !description;
