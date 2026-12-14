@@ -245,6 +245,7 @@ img { display: block; }
   grid-template-rows: 1fr auto;
   min-height: clamp(316px, 22vw, 390px);
 }
+.drinks-cover { border-radius: 12px; }
 .case-cover-featured.drinks-cover .tile-image img { object-position: center 73%; }
 .case-cover.case-cover-featured .tile-image::after {
   position: absolute;
@@ -292,6 +293,9 @@ img { display: block; }
 .case-text p { margin-top: 12px; line-height: var(--leading-body); }
 .case-text h3 { font-size: var(--body-size); }
 .case-steps { margin-top: 24px; }
+.kvass-photo { margin: 0; min-width: 0; }
+.kvass-photo img { width: 100%; height: auto; border-radius: 12px; }
+.kvass-photo-pair { display: grid; gap: var(--case-image-gap); }
 .case-section {
   padding-top: var(--case-section-gap);
   border-top: 1px solid #25252520;
@@ -301,6 +305,8 @@ img { display: block; }
   .case-content { position: relative; }
   .case-content > :is(figure, video, .case-gallery, .case-video),
   .case-section:has(.case-steps, figure, video, .case-gallery) { grid-column: 1 / -1; }
+  .case-steps > :is(.kvass-photo, .kvass-photo-pair) { grid-column: 1 / -1; }
+  .kvass-photo-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-content > .case-section { border-top-color: transparent; }
   /* Use the section's vertical position and the full grid's inline edges. */
   .case-content > .case-section::before {
