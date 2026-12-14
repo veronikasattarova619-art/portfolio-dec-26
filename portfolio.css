@@ -293,10 +293,12 @@ img { display: block; }
 .case-text p { margin-top: 12px; line-height: var(--leading-body); }
 .case-text h3 { font-size: var(--body-size); }
 .case-steps { margin-top: 24px; }
+.case-text-pair { display: grid; gap: 12px var(--case-column-gap); margin-top: 12px; }
 .case-photo { margin: 0; min-width: 0; }
 .case-photo img { width: 100%; height: auto; border-radius: 12px; }
 .case-photo-pair, .case-photo-grid { display: grid; gap: var(--case-image-gap); }
 .case-section > :is(.case-photo, .case-photo-pair, .case-photo-grid) { margin-top: 20px; }
+.case-photo-grid.game-card-photos { gap: 12px; }
 .game-card-photos img { aspect-ratio: 4 / 5; object-fit: cover; }
 .game-board-photos img { aspect-ratio: 4 / 3; object-fit: contain; background: #f7f8fa; }
 .game-pieces-photo { max-inline-size: 520px; }
@@ -305,7 +307,7 @@ img { display: block; }
   border-top: 1px solid #25252520;
 }
 @container case-body (min-width: calc(76ch + 48px)) {
-  .case-content, .case-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-content, .case-steps, .case-text-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-content { position: relative; }
   .case-content > :is(figure, video, .case-gallery, .case-video),
   .case-section:has(.case-steps, figure, video, .case-gallery) { grid-column: 1 / -1; }
