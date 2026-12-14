@@ -47,7 +47,7 @@ img { display: block; }
   display: grid;
   min-height: var(--pill-height);
   place-items: center;
-  padding-inline: 10px;
+  padding-inline: clamp(14px, 3vw - 23px, 20px);
   border-radius: var(--pill-radius);
   white-space: nowrap;
 }
@@ -529,7 +529,8 @@ img { display: block; }
     align-items: center;
     justify-content: center;
     min-width: 44px;
-    padding: var(--mobile-tab-padding-block) var(--mobile-tab-padding-inline);
+    padding-block: var(--mobile-tab-padding-block);
+    padding-inline: clamp(7px, 12.5vw - 33px, calc(var(--mobile-tab-padding-inline) + 6px));
     border-radius: var(--pill-radius);
     text-align: center;
   }
@@ -602,7 +603,8 @@ img { display: block; }
 .feed-zil .feed-photo { inset: -4.8% 0 auto; height: 109.6%; }
 .feed-ai {
   position: absolute;
-  inset: 8% auto auto 6%;
+  inset: auto auto var(--feed-inset) var(--feed-inset);
+  z-index: 1;
   display: grid;
   width: clamp(30px, 2.8vw, 44px);
   aspect-ratio: 1;
