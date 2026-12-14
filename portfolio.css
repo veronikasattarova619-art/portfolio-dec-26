@@ -91,7 +91,7 @@ img { display: block; }
   align-items: baseline;
   gap: 2px 8px;
   margin-bottom: 5px;
-  font: var(--body-size)/var(--leading-body) var(--body-font);
+  font: 500 var(--body-size)/var(--leading-body) var(--body-font);
 }
 .role h3 { color: var(--accent); font: inherit; }
 .role-dates { color: var(--date-color); }
