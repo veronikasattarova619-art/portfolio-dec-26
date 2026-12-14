@@ -1,8 +1,7 @@
 const projects = document.querySelector('.projects');
 const layout = document.querySelector('.layout');
 const caseReturn = document.querySelector('.case-return');
-const cursor = document.querySelector('.cursor');
-const cursorLabel = cursor.querySelector('span');
+const pointerHint = document.querySelector('.pointer-hint');
 const mobileLayout = window.matchMedia('(max-width: 1279px)');
 
 // Align the corner masks with the content edge, including with a classic scrollbar.
@@ -15,41 +14,39 @@ const scrollFrameObserver = new ResizeObserver(entries => {
 scrollFrameObserver.observe(layout);
 scrollFrameObserver.observe(projects);
 
-function hideCursor() {
-  cursor.hidden = true;
-  document.body.classList.remove('has-cursor');
+function hidePointerHint() {
+  pointerHint.hidden = true;
 }
 
-function showCursor(target, x, y) {
+function showPointerHint(target, x, y) {
   if (!target || mobileLayout.matches) {
-    hideCursor();
+    hidePointerHint();
     return;
   }
   const label = target.dataset.pointer;
-  if (cursorLabel.textContent !== label) cursorLabel.textContent = label;
-  cursor.hidden = false;
-  cursor.style.left = x + 'px';
-  cursor.style.top = y + 'px';
-  cursor.classList.toggle('flip', x + cursorLabel.offsetWidth + 40 > document.documentElement.clientWidth);
-  document.body.classList.add('has-cursor');
+  if (pointerHint.textContent !== label) pointerHint.textContent = label;
+  pointerHint.hidden = false;
+  pointerHint.style.left = x + 'px';
+  pointerHint.style.top = y + 'px';
+  pointerHint.classList.toggle('flip', x + pointerHint.offsetWidth + 22 > document.documentElement.clientWidth);
 }
 
 document.addEventListener('pointermove', event => {
   const target = event.pointerType === 'mouse' ? event.target.closest('[data-pointer]') : null;
-  showCursor(target, event.clientX, event.clientY);
+  showPointerHint(target, event.clientX, event.clientY);
 });
 document.addEventListener('pointerout', event => {
-  if (!(event.relatedTarget instanceof Element) || !event.relatedTarget.closest('[data-pointer]')) hideCursor();
+  if (!(event.relatedTarget instanceof Element) || !event.relatedTarget.closest('[data-pointer]')) hidePointerHint();
 });
 window.addEventListener('scroll', () => {
-  if (cursor.hidden) return;
-  const x = parseFloat(cursor.style.left);
-  const y = parseFloat(cursor.style.top);
-  showCursor(document.elementFromPoint(x, y)?.closest('[data-pointer]'), x, y);
+  if (pointerHint.hidden) return;
+  const x = parseFloat(pointerHint.style.left);
+  const y = parseFloat(pointerHint.style.top);
+  showPointerHint(document.elementFromPoint(x, y)?.closest('[data-pointer]'), x, y);
 }, { passive: true, capture: true });
-window.addEventListener('blur', hideCursor);
-window.addEventListener('pagehide', hideCursor);
-mobileLayout.addEventListener('change', hideCursor);
+window.addEventListener('blur', hidePointerHint);
+window.addEventListener('pagehide', hidePointerHint);
+mobileLayout.addEventListener('change', hidePointerHint);
 
 const assets = 'assets/var5/';
 const caseDetails = {
@@ -197,7 +194,7 @@ function renderRoute(route) {
   const previous = activeRoute;
   if (route === previous) return null;
 
-  hideCursor();
+  hidePointerHint();
   activeRoute = route;
   document.body.classList.toggle('is-subpage', Boolean(route));
   const section = sections.get(route);

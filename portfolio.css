@@ -188,25 +188,20 @@ img { display: block; }
   .smile-copy { transition: opacity .24s ease; }
   .smile-copy:is(:hover, :focus-visible) { opacity: .86; }
 }
-.cursor {
-  --cursor-size: 40px;
+.profile-sticker .sticker-part { cursor: pointer; }
+.pointer-hint {
   position: fixed;
   z-index: 5;
-  transform: translate(-50%, -50%);
+  transform: translate(14px, 10px);
   pointer-events: none;
-  display: grid;
-  place-items: center;
-  width: var(--cursor-size);
-  height: var(--cursor-size);
-  border-radius: 50%;
+  padding: 7px 12px;
+  border-radius: var(--pill-radius);
   background: #000;
   color: var(--ink-inverse);
-  box-shadow: 0 6px 15px #00000038;
+  font-size: var(--small-size);
+  white-space: nowrap;
 }
-.cursor span { position: absolute; top: 0; left: calc(100% + 7px); display: flex; align-items: center; height: var(--cursor-size); padding: 0 14px; border-radius: var(--pill-radius); background: inherit; color: inherit; white-space: nowrap; }
-.cursor span:empty { display: none; }
-.cursor.flip span { left: auto; right: calc(100% + 7px); }
-.has-cursor [data-pointer], .has-cursor [data-pointer] * { cursor: none; }
+.pointer-hint.flip { transform: translate(calc(-100% - 14px), 10px); }
 
 .case-return {
   padding-inline: var(--content-inset);
