@@ -753,3 +753,11 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .feed-glass { transition: none; }
 }
+.case-content > .case-section.no-divider {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.case-content > .case-section.no-divider::before {
+  content: none;
+}
