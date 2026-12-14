@@ -215,7 +215,11 @@ img { display: block; }
   font: 500 var(--small-size)/var(--leading-label) var(--body-font);
   white-space: nowrap;
 }
-.case-return .back:hover { text-decoration: underline; text-underline-offset: .2em; }
+.case-return .back:hover {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: .2em;
+}
 .service-cta {
   display: inline-flex;
   align-items: center;
@@ -424,7 +428,6 @@ img { display: block; }
     inset-inline-start: var(--content-inset);
     padding: 0;
   }
-  .case-return .back { filter: drop-shadow(0 1px 2px #0009); }
   .case-cover { padding-block-start: calc(var(--header-inset) + var(--pill-height) + var(--case-header-gap)); }
   .project-scroll-frame { --scroll-content-gap: var(--frame-gap); }
   .project-scroll-frame::after { content: ""; }
