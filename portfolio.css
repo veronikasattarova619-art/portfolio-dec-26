@@ -677,6 +677,24 @@ img { display: block; }
   content: none;
 }
 
+.projects:has(.drinks-case) {
+  overflow-y: scroll;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .projects:has(.drinks-case)::-webkit-scrollbar { width: 10px; }
+  .projects:has(.drinks-case)::-webkit-scrollbar-track { background: #202220; }
+  .projects:has(.drinks-case)::-webkit-scrollbar-thumb {
+    border: 2px solid #202220;
+    border-radius: 999px;
+    background: #969d96;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .projects:has(.drinks-case) { scrollbar-color: #969d96 #202220; }
+}
+
 .drinks-case {
   --drinks-inset: 40px;
   position: relative;
@@ -772,10 +790,16 @@ img { display: block; }
 }
 
 @media (min-width: 1280px) {
-  .project-panel:has(.drinks-case) .case-return {
-    inset-inline: auto calc(40px + var(--frame-gap));
+  .project-panel:has(.drinks-case) .case-return { inset-inline-start: 40px; }
+
+  .drinks-case {
+    padding-block-start: calc(var(--header-inset) + var(--pill-height) + 10px);
   }
-  .drinks-case-header { padding-inline-end: 112px; }
+
+  .drinks-card { font-size: var(--body-size); line-height: 1.4; }
+  .drinks-card h2 { font-size: calc(1.75rem + var(--text-growth)); }
+  .drinks-lead { font-size: var(--title-small); line-height: 1.2; }
+  .drinks-case-header p { font-size: calc(.75rem + var(--text-growth)); }
 }
 
 @media (max-width: 560px) {
