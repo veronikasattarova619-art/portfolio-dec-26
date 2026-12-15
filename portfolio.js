@@ -50,14 +50,7 @@ mobileLayout.addEventListener('change', hidePointerHint);
 
 const assets = 'assets/var5/';
 const caseDetails = {
-  drinks: {
-    image: assets + 'kvass-cover-journey.webp',
-    tags: "2026 · Упаковка · ИИ-фотосъёмка",
-    description: "Разработала этикетки для четырёх вкусов кваса HT Reviews. Король на банке объединил линейку, а рейтинг, из которого взяли вкусы, стал сюжетом моей фотосерии. В ней у каждого вкуса есть свой рыцарь и своё королевство.",
-    task: "Владелец HT Reviews решил выпустить ароматизированный квас. Для линейки он выбрал четыре популярных вкуса из рейтинга кальянных табаков на своём сайте. Мне поручил разработать этикетки, показал референс по иллюстрации и предложил короля в роли маскота.",
-    solution: "Иллюстрации для этикеток и орнаменты я сгенерировала в Midjourney. Название вкуса сделала самым крупным текстом на банке, чтобы его можно было прочитать с первого взгляда. Для каждого вкуса подобрала свой оттенок и орнамент. Общая композиция и король в манере гравюры помогают узнать линейку, даже когда меняется цвет этикетки.",
-    story: '#drinks-story',
-  },
+  drinks: { template: '#drinks-case' },
   studyspace: {
     image: assets + 'home-imgRectangle34624181.png',
     description: "Личный планер для курсов с разных источников. Показывает следующий урок и помогает продолжить с того места, где я остановилась.",
@@ -154,8 +147,12 @@ function cardImage(link) {
 }
 
 function renderCase(caseId) {
-  const link = caseLinks.get(caseId);
   const detail = caseDetails[caseId];
+  if (detail.template) {
+    return document.querySelector(detail.template).content.firstElementChild.cloneNode(true);
+  }
+
+  const link = caseLinks.get(caseId);
   const title = caseTitle(caseId);
   const description = detail.description ?? link?.querySelector('.feed-info p')?.textContent;
   const tags = detail.tags ?? link?.querySelector('small')?.textContent.trim();
@@ -164,7 +161,6 @@ function renderCase(caseId) {
   const article = document.querySelector('#case-template').content.firstElementChild.cloneNode(true);
   const cover = article.querySelector('.case-cover');
   if (detail?.story) cover.classList.add('case-cover-featured');
-  if (caseId === 'drinks') cover.classList.add('drinks-cover');
   if (caseId === 'game') cover.classList.add('game-cover');
   cover.querySelector('h1').textContent = title;
   cover.querySelector('p').textContent = description ?? '';
