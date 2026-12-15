@@ -355,6 +355,11 @@ img { display: block; }
 .service-crosslink a { color: var(--ink); text-decoration: underline; text-underline-offset: .15em; }
 
 @media (min-width: 1280px) {
+  .profile-header,
+  .profile-header .pill-button,
+  .case-return .back,
+  .role p { font-size: var(--body-size); }
+
   .project-panel {
     position: relative;
     display: grid;
@@ -800,7 +805,7 @@ img { display: block; }
   .drinks-card { font-size: var(--body-size); line-height: 1.4; }
   .drinks-card h2 { font-size: calc(1.75rem + var(--text-growth)); }
   .drinks-lead { font-size: var(--title-small); line-height: 1.2; }
-  .drinks-case-header p { font-size: calc(.75rem + var(--text-growth)); }
+  .drinks-case-header p { font-size: var(--small-size); }
 }
 
 @media (max-width: 560px) {
