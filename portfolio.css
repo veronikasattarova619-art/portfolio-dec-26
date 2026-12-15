@@ -678,6 +678,7 @@ img { display: block; }
 }
 
 .projects:has(.drinks-case) {
+  grid-auto-rows: max-content;
   overflow-y: scroll;
 }
 
@@ -702,7 +703,7 @@ img { display: block; }
   display: grid;
   gap: var(--frame-gap);
   padding: var(--drinks-inset);
-  overflow: hidden;
+  overflow: clip;
   border-radius: 15px;
   background: #101310;
   container: drinks-case / inline-size;
