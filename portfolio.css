@@ -58,16 +58,16 @@ img { display: block; }
   align-items: center;
   justify-content: center;
   gap: var(--pill-icon-gap);
-  min-height: var(--pill-height);
+  min-height: 38px;
   padding-inline: var(--pill-padding);
   border-radius: var(--pill-radius);
   background: var(--pill-bg);
   color: var(--ink-inverse);
-  font: 500 var(--small-size)/var(--leading-label) var(--body-font);
+  font: 400 calc(.9375rem + var(--text-growth))/1.25 var(--body-font);
   white-space: nowrap;
 }
 .pill-button:hover { background: var(--pill-hover); }
-.pill-button img { flex: 0 0 var(--pill-icon-size); width: var(--pill-icon-size); height: var(--pill-icon-size); object-fit: contain; }
+.pill-button svg { display: block; flex: 0 0 auto; }
 
 .intro { place-self: center; width: min(355px + var(--type-growth) * 20, 100%); text-align: center; }
 .collage { position: relative; width: 250px; height: 159px; margin: 0 auto; }
@@ -357,8 +357,6 @@ img { display: block; }
 
 @media (min-width: 1280px) {
   .profile-header,
-  .profile-header .pill-button,
-  .drinks-case-link,
   .case-return .back,
   .role p { font-size: var(--body-size); }
 
@@ -755,7 +753,14 @@ img { display: block; }
   line-height: 1.28;
 }
 
-.drinks-case-link { justify-self: start; }
+.drinks-case-link {
+  justify-self: start;
+  background: rgb(0 0 0 / 76%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.drinks-case-link:hover { background: rgb(0 0 0 / 88%); }
 
 .drinks-card {
   display: grid;
