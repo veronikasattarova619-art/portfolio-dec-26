@@ -703,6 +703,7 @@ img { display: block; }
 }
 
 .drinks-case {
+  --drinks-media-gap: 12px;
   display: grid;
   gap: var(--frame-gap);
   container: drinks-case / inline-size;
@@ -764,7 +765,7 @@ img { display: block; }
   line-height: 1.29;
 }
 
-.drinks-card h2 {
+.drinks-card :is(h2, .drinks-lead) {
   color: var(--ink);
   font-size: calc(1.625rem + var(--text-growth));
   font-weight: 500;
@@ -772,18 +773,14 @@ img { display: block; }
   text-wrap: balance;
 }
 
-.drinks-lead {
-  margin-bottom: 12px;
-  color: var(--ink);
-  font-size: calc(1.125rem + var(--text-growth));
-  font-weight: 500;
-  line-height: 1.13;
-}
+.drinks-card p { max-inline-size: 660px; }
+
+.drinks-card .drinks-lead { max-inline-size: 760px; }
 
 .drinks-columns,
 .drinks-media {
   display: grid;
-  gap: 12px;
+  gap: var(--drinks-media-gap);
   min-width: 0;
 }
 
@@ -792,14 +789,17 @@ img { display: block; }
 .drinks-media img { width: 100%; height: auto; border-radius: 8px; }
 
 @container drinks-case (min-width: 560px) {
-  .drinks-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .drinks-media-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+@container drinks-case (min-width: 680px) {
+  .drinks-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drinks-columns > p:first-child { margin-inline-end: calc(40px - var(--drinks-media-gap)); }
+}
+
 @media (min-width: 1280px) {
-  .drinks-card { font-size: var(--body-size); line-height: 1.4; }
-  .drinks-card h2 { font-size: calc(1.75rem + var(--text-growth)); }
-  .drinks-lead { font-size: var(--title-small); line-height: 1.2; }
+  .drinks-card { font-size: clamp(17px, var(--body-size), 18px); line-height: 1.5; }
+  .drinks-card :is(h2, .drinks-lead) { font-size: calc(1.75rem + var(--text-growth)); }
   .drinks-case-header p { font-size: var(--small-size); }
 }
 
