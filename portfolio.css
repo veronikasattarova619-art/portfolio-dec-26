@@ -452,7 +452,7 @@ img { display: block; }
   .profile-sticker.frog { --x: 53px; --y: 93px; }
   .profile-sticker.telegram { --x: 171px; --y: 34px; }
   .profile-sticker.flower { --x: 143px; --y: 76px; }
-  .experience { margin: 32px auto 0; }
+  .experience { margin: 64px auto 0; }
 
   .projects { scroll-margin-top: var(--frame-gap); }
   .tile .tile-image { position: relative; aspect-ratio: 16 / 10; }
