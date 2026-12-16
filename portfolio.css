@@ -86,18 +86,36 @@ img { display: block; }
 }
 .intro h1 { margin-top: 10px; color: #18181ae6; text-wrap: balance; }
 
-.role-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
-  margin-bottom: 5px;
-  font: 500 var(--body-size)/var(--leading-body) var(--body-font);
+.experience {
+  display: grid;
+  gap: 24px;
+  container: experience / inline-size;
 }
-.role h3 { color: var(--accent); font: inherit; }
-.role-dates { color: var(--date-color); }
-.role p { font-size: var(--small-size); line-height: var(--leading-body); }
-.separator { width: 100%; height: 1px; margin: 14px 0; }
+.role {
+  display: grid;
+  grid-template-columns: calc(92px + var(--text-growth) * 5) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+}
+.role-dates {
+  color: var(--date-color);
+  font-size: var(--small-size);
+  line-height: calc(var(--body-size) * var(--leading-label));
+}
+.role-content { min-width: 0; }
+.role h3 {
+  color: var(--ink);
+  font: 500 var(--body-size)/var(--leading-label) var(--body-font);
+}
+.role p {
+  margin-top: 4px;
+  color: var(--nav-text);
+  font-size: var(--body-size);
+  line-height: var(--leading-body);
+}
+@container experience (max-width: 280px) {
+  .role { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+}
 
 .project-panel, .scroll-frame { min-width: 0; min-height: 0; }
 .scroll-frame { position: relative; isolation: isolate; }
@@ -434,8 +452,7 @@ img { display: block; }
   .profile-sticker.frog { --x: 53px; --y: 93px; }
   .profile-sticker.telegram { --x: 171px; --y: 34px; }
   .profile-sticker.flower { --x: 143px; --y: 76px; }
-  .experience { margin: 23px auto 0; border-top: 1px solid #e2e2e2; padding-top: 15px; }
-  .separator { margin: 10px 0; }
+  .experience { margin: 32px auto 0; }
 
   .projects { scroll-margin-top: var(--frame-gap); }
   .tile .tile-image { position: relative; aspect-ratio: 16 / 10; }
