@@ -39,7 +39,7 @@ img { display: block; }
   align-items: center;
   column-gap: 8px;
   margin-block-start: calc(var(--header-inset) - var(--content-inset));
-  margin-inline: calc(var(--header-inset) - var(--content-inset));
+  margin-inline: calc(-1 * var(--pill-padding));
   font: 500 var(--small-size)/var(--leading-label) var(--body-font);
 }
 .profile-header nav { display: flex; align-items: center; gap: 2px; color: var(--nav-text); }
@@ -47,7 +47,7 @@ img { display: block; }
   display: grid;
   min-height: var(--pill-height);
   place-items: center;
-  padding-inline: clamp(14px, 3vw - 23px, 20px);
+  padding-inline: var(--pill-padding);
   border-radius: var(--pill-radius);
   white-space: nowrap;
 }
@@ -702,40 +702,41 @@ img { display: block; }
 }
 
 .drinks-case {
-  --drinks-inset: 40px;
+  display: grid;
+  gap: var(--frame-gap);
+  container: drinks-case / inline-size;
+}
+
+.drinks-case-header {
   position: relative;
   isolation: isolate;
   display: grid;
-  gap: var(--frame-gap);
-  padding: var(--drinks-inset);
+  grid-template-rows: 1fr auto;
+  gap: 40px;
+  min-height: clamp(300px, 22vw, 390px);
+  padding: calc(var(--header-inset) + var(--pill-height) + var(--case-header-gap)) var(--content-inset) var(--content-inset);
   overflow: clip;
   border-radius: 15px;
-  background: #101310;
-  container: drinks-case / inline-size;
+  background: #222;
+  color: var(--ink-inverse);
 }
 
 .drinks-case-background {
   position: absolute;
   z-index: -2;
-  inset-block-start: 0;
-  inset-inline-start: -1.56%;
-  width: 103.12%;
-  max-width: none;
-  height: auto;
-  transform: translateY(-30%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
 }
 
-.drinks-case::before {
+.drinks-case-header::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(#0006 0 70%, #101310) top / 100% min(120vw, 865px) no-repeat;
+  background: rgb(0 0 0 / 45%);
   content: "";
-}
-
-.drinks-case-header {
-  margin-bottom: calc(24px - var(--frame-gap));
-  color: var(--ink-inverse);
 }
 
 .drinks-case-header h1 {
@@ -745,7 +746,6 @@ img { display: block; }
 }
 
 .drinks-case-header p {
-  margin-top: 14px;
   font-size: calc(.6875rem + var(--text-growth));
   font-weight: 500;
   line-height: 1.28;
@@ -755,7 +755,7 @@ img { display: block; }
   display: grid;
   gap: 12px;
   min-width: 0;
-  padding: 32px;
+  padding: var(--content-inset);
   border-radius: 15px;
   background: var(--surface);
   color: #434343;
@@ -796,20 +796,25 @@ img { display: block; }
 }
 
 @media (min-width: 1280px) {
-  .project-panel:has(.drinks-case) .case-return { inset-inline-start: 40px; }
-
-  .drinks-case {
-    padding-block-start: calc(var(--header-inset) + var(--pill-height) + 10px);
-  }
-
   .drinks-card { font-size: var(--body-size); line-height: 1.4; }
   .drinks-card h2 { font-size: calc(1.75rem + var(--text-growth)); }
   .drinks-lead { font-size: var(--title-small); line-height: 1.2; }
   .drinks-case-header p { font-size: var(--small-size); }
 }
 
-@media (max-width: 560px) {
-  .drinks-case { --drinks-inset: 16px; }
-  .drinks-card { padding: 20px; }
-  .drinks-case-header { padding-block-start: 8px; }
+@media (max-width: 1279px) {
+  .is-case .project-panel:has(.drinks-case) {
+    position: relative;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .project-panel:has(.drinks-case) .case-return {
+    position: absolute;
+    z-index: 4;
+    inset-block-start: var(--header-inset);
+    inset-inline-start: var(--content-inset);
+    padding: 0;
+  }
+
+  .drinks-case-header { min-height: 250px; }
 }
