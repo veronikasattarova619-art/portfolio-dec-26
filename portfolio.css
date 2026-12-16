@@ -358,6 +358,7 @@ img { display: block; }
 @media (min-width: 1280px) {
   .profile-header,
   .profile-header .pill-button,
+  .drinks-case-link,
   .case-return .back,
   .role p { font-size: var(--body-size); }
 
@@ -748,10 +749,13 @@ img { display: block; }
 }
 
 .drinks-case-header p {
+  margin-block-start: 10px;
   font-size: calc(.6875rem + var(--text-growth));
   font-weight: 500;
   line-height: 1.28;
 }
+
+.drinks-case-link { justify-self: start; }
 
 .drinks-card {
   display: grid;
