@@ -47,10 +47,11 @@ img { display: block; }
   display: grid;
   min-height: var(--pill-height);
   place-items: center;
-  padding-inline: var(--pill-padding);
+  padding-inline: clamp(7px, calc(7px + (100vw - 1280px) * .025), var(--pill-padding));
   border-radius: var(--pill-radius);
   white-space: nowrap;
 }
+.profile-header nav a:first-child { padding-inline-start: var(--pill-padding); }
 .profile-header nav a:is(:hover, [aria-current]) { background: var(--nav-active-bg); color: var(--nav-active-text); }
 .pill-button {
   display: inline-flex;
