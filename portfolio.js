@@ -14,6 +14,91 @@ const scrollFrameObserver = new ResizeObserver(entries => {
 scrollFrameObserver.observe(layout);
 scrollFrameObserver.observe(projects);
 
+// Keep the full history when the desktop panel has room for two 48px gaps.
+// Measure an invisible copy at the full panel width, so opening the popover
+// or moving the visible content cannot change the breakpoint.
+const profilePanel = document.querySelector('.profile-panel');
+const profileHeader = profilePanel.querySelector('.profile-header');
+const profileIntro = profilePanel.querySelector('.intro');
+const experienceTrigger = profilePanel.querySelector('.experience-trigger');
+const experiencePopover = profilePanel.querySelector('.experience-popover');
+const experienceList = experiencePopover.querySelector('.experience');
+
+if (typeof experiencePopover.showPopover === 'function') {
+  const measurement = experienceList.cloneNode(true);
+  measurement.classList.add('experience-measure');
+  measurement.setAttribute('aria-hidden', 'true');
+  measurement.inert = true;
+  profilePanel.append(measurement);
+
+  const blockSize = el => {
+    const style = getComputedStyle(el);
+    return el.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+  };
+
+  const positionExperience = () => {
+    if (!profilePanel.classList.contains('has-compact-experience')) return;
+    const triggerRect = experienceTrigger.getBoundingClientRect();
+    const panelRect = profilePanel.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(profilePanel).paddingLeft);
+    const width = Math.min(panelRect.width - inset * 2, innerWidth - 24);
+    const left = Math.max(12, Math.min(panelRect.left + (panelRect.width - width) / 2, innerWidth - width - 12));
+    const topSpace = Math.max(0, triggerRect.top - 12);
+    const bottomSpace = Math.max(0, innerHeight - triggerRect.bottom - 12);
+    const above = topSpace >= Math.min(260, bottomSpace);
+    const bottom = above ? innerHeight - triggerRect.top + 10 : 12;
+    const height = above ? topSpace - 10 : bottomSpace - 10;
+    experiencePopover.style.setProperty('--experience-popover-left', left + 'px');
+    experiencePopover.style.setProperty('--experience-popover-width', width + 'px');
+    experiencePopover.style.setProperty('--experience-popover-bottom', bottom + 'px');
+    experiencePopover.style.setProperty('--experience-popover-height', Math.max(40, height) + 'px');
+  };
+
+  const syncExperience = () => {
+    const style = getComputedStyle(profilePanel);
+    const available = profilePanel.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const required = blockSize(profileHeader) + blockSize(profileIntro) + blockSize(measurement) + 96;
+    const compact = !mobileLayout.matches && available < required;
+    const current = profilePanel.classList.contains('has-compact-experience');
+    if (compact !== current) {
+      if (compact) {
+        experiencePopover.setAttribute('popover', 'auto');
+        profilePanel.classList.add('has-compact-experience');
+      } else {
+        const hadFocus = experienceTrigger === document.activeElement;
+        if (experiencePopover.matches(':popover-open')) experiencePopover.hidePopover();
+        experiencePopover.removeAttribute('popover');
+        profilePanel.classList.remove('has-compact-experience');
+        experienceTrigger.setAttribute('aria-expanded', 'false');
+        if (hadFocus && !mobileLayout.matches) profileHeader.querySelector('a')?.focus({ preventScroll: true });
+      }
+    }
+    if (compact) positionExperience();
+  };
+
+  let pendingExperienceFrame = 0;
+  const scheduleExperience = () => {
+    if (!pendingExperienceFrame) pendingExperienceFrame = requestAnimationFrame(() => {
+      pendingExperienceFrame = 0;
+      syncExperience();
+    });
+  };
+  const observer = new ResizeObserver(scheduleExperience);
+  [profilePanel, profileHeader, profileIntro, measurement].forEach(el => observer.observe(el));
+  window.addEventListener('resize', scheduleExperience, { passive: true });
+  profilePanel.addEventListener('scroll', positionExperience, { passive: true });
+  mobileLayout.addEventListener('change', scheduleExperience);
+  document.fonts.ready.then(scheduleExperience);
+  experiencePopover.addEventListener('beforetoggle', event => {
+    if (event.newState === 'open') positionExperience();
+  });
+  experiencePopover.addEventListener('toggle', event => {
+    experienceTrigger.setAttribute('aria-expanded', String(event.newState === 'open'));
+  });
+  syncExperience();
+}
+
+
 function hidePointerHint() {
   pointerHint.hidden = true;
 }

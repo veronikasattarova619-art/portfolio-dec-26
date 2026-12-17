@@ -1028,3 +1028,58 @@ img { display: block; }
   .office-screens > img { width: 100%; height: 100%; inset: 0; object-fit: contain; }
   .office-palette-image { aspect-ratio: 1175 / 488; }
 }
+
+/* Compact work history — only when the full desktop profile no longer fits. */
+.experience-region { min-width: 0; }
+.experience-trigger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--pill-height);
+  padding: 8px var(--pill-padding);
+  border: 0;
+  border-radius: var(--pill-radius);
+  background: var(--nav-active-bg);
+  color: var(--nav-active-text);
+  font: 500 var(--body-size)/var(--leading-label) var(--body-font);
+  cursor: pointer;
+}
+.experience-trigger svg { flex: none; }
+.experience-trigger:hover, .experience-trigger[aria-expanded="true"] { background: #e5e5e5; }
+.experience-trigger:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+.experience-measure {
+  position: absolute;
+  inset-inline: var(--content-inset);
+  inset-block-start: 0;
+  visibility: hidden;
+  pointer-events: none;
+  margin: 0;
+}
+@media (min-width: 1280px) {
+  .profile-panel.has-compact-experience .experience-region { display: flex; justify-content: center; }
+  .profile-panel.has-compact-experience .experience-trigger { display: inline-flex; }
+  .experience-popover[popover] {
+    position: fixed;
+    inset: auto;
+    left: var(--experience-popover-left, 12px);
+    bottom: var(--experience-popover-bottom, 80px);
+    width: var(--experience-popover-width, 360px);
+    max-width: calc(100vw - 24px);
+    max-height: var(--experience-popover-height, calc(100dvh - 100px));
+    margin: 0;
+    padding: 24px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--card-radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 36px rgb(0 0 0 / 14%), 0 1px 5px rgb(0 0 0 / 6%);
+  }
+  .experience-popover[popover]::backdrop { background: transparent; }
+  .experience-popover[popover] .experience { margin: 0; }
+}
+@media (max-width: 1279px) {
+  .experience-measure { display: none; }
+}
