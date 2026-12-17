@@ -1159,8 +1159,8 @@ img { display: block; }
 .offer-work { display: grid; gap: clamp(24px, 4cqw, 48px); }
 .offer-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
 .offer-work-example { min-width: 0; }
-.offer-work-example > figure { margin: 0; aspect-ratio: 1.35; background: #f3f3f4; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
-.offer-work-example img { width: 100%; height: 100%; object-fit: contain; }
+.offer-work-example > figure { position: relative; margin: 0; aspect-ratio: 1.15; background: #f3f3f4; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+.offer-work-example img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .offer-work-example:first-child img { background: #e9e9e9; }
 .offer-work-example > span { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; font-weight: 500; }
 .offer-work-example:hover > span { text-decoration: underline; text-underline-offset: .2em; }
