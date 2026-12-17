@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
   <link rel="stylesheet" href="tokens.css?v=panel-insets">
-  <link rel="stylesheet" href="portfolio.css?v=experience-gap">
+  <link rel="stylesheet" href="portfolio.css?v=kvass-layout-v3">
   <script defer src="portfolio.js?v=drinks-v2"></script>
 </head>
 <body>
@@ -221,65 +221,88 @@
   <template id="drinks-case">
     <article class="case-view drinks-case">
       <header class="drinks-case-header">
-        <img src="assets/var5/kvass-hd-cover.webp" alt="" width="3000" height="1575" class="drinks-case-background" fetchpriority="high">
-        <div>
-          <h1>Квас Drinks Collection</h1>
-          <p>2026 · Упаковка · ИИ-фотосъёмка</p>
+        <img src="assets/var5/kvass-new-cover.webp" alt="" width="2648" height="1396" class="drinks-case-background" fetchpriority="high">
+        <div class="drinks-heading-grid">
+          <div class="drinks-tags drinks-header-tags" aria-label="Информация о проекте">
+            <h1>Квас Drinks Collection</h1>
+            <span>Упаковка</span>
+            <span>ИИ-фотосъёмка</span>
+            <span>2026</span>
+          </div>
+          <h2 class="drinks-display">О проекте</h2>
+          <p class="drinks-lead">Разработала этикетки для четырёх вкусов кваса HT Reviews, а затем создала рекламную ИИ-фотосерию о рыцарском турнире</p>
         </div>
-        <a class="pill-button drinks-case-link" href="https://dprofile.ru/case/179478/kvas-drinks-collection" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12 12 4M5 4h7v7" />
-          </svg>
-          <span>Смотреть на Dprofile</span>
-        </a>
       </header>
 
-      <section class="drinks-card" aria-labelledby="drinks-labels-title">
-        <h2 id="drinks-labels-title">Этикетки для кваса HT Reviews</h2>
-        <p>Владелец HT Reviews выбрал для линейки кваса четыре популярных вкуса из рейтинга кальянных табаков на своём сайте. Он поручил мне разработать этикетки и предложил короля в роли маскота.</p>
-        <p>Король объединил линейку, а для каждого вкуса я подобрала свой цвет и орнамент. Иллюстрации сгенерировала в Midjourney. Название вкуса сделала самым крупным текстом на банке, чтобы его было легко прочитать с первого взгляда.</p>
-        <div class="drinks-media">
-          <img src="assets/var5/kvass-hd-banquet.webp" alt="Четыре вкуса кваса HT Reviews на пиршественном столе" width="2051" height="1259" loading="lazy" decoding="async">
-        </div>
-      </section>
-
-      <section class="drinks-card" aria-labelledby="drinks-story-title">
-        <h2 id="drinks-story-title">Как рейтинг кваса стал рыцарским турниром</h2>
-        <p>На курсе Perasperadastra я взяла готовые этикетки за основу своего первого учебного проекта — ИИ-фотосессии. Метафору я нашла в рейтинге вкусов и представила его как рыцарский турнир. Каждый год рыцари из разных королевств сражаются за право войти в историю. В этот раз победили четверо. Король на каждой этикетке стал знаком победы: этот вкус выиграл свой бой и вошёл в четвёрку лучших.</p>
-        <div class="drinks-media">
-          <img src="assets/var5/kvass-hd-riders.webp" alt="Четверо рыцарей верхом на фоне холмов" width="1947" height="934" loading="lazy" decoding="async">
-          <img src="assets/var5/kvass-hd-still-life.webp" alt="Банки «Двойное яблоко» и «Арбуз-дыня» с фруктами и металлическими кубками" width="2087" height="1190" loading="lazy" decoding="async">
-          <div class="drinks-media drinks-media-2">
-            <img src="assets/var5/kvass-hd-grape.webp" alt="Рыцарь «Винограда-мяты» с банкой кваса" width="1055" height="1284" loading="lazy" decoding="async">
-            <img src="assets/var5/kvass-hd-serpantin.webp" alt="Шрифтовая композиция Serpantin Font на фоне кубка и красного бархата" width="1293" height="1573" loading="lazy" decoding="async">
+      <section class="drinks-split drinks-task" aria-labelledby="drinks-task-title">
+        <div class="drinks-card drinks-task-copy">
+          <div class="drinks-text-group">
+            <h2 class="drinks-label" id="drinks-task-title">Задача</h2>
+            <p class="drinks-lead">Единая серия этикеток с королём в роли маскота, а в рамках курса Perasperadastra — ИИ-фотосъёмка готовой упаковки</p>
+          </div>
+          <div class="drinks-task-bottom">
+            <div class="drinks-text-group">
+              <h3 class="drinks-label">Решение</h3>
+              <p>Для каждого вкуса подобрала свой цвет и орнамент, дополняющий образ короля. Иллюстрации сгенерировала в Midjourney в стилистике старинных гравюр, опираясь на референс заказчика. Главным типографическим акцентом сделала название вкуса — именно по нему аудитория узнаёт продукт.</p>
+            </div>
+            <div class="drinks-tags drinks-taste-tags">
+              <span>Двойное яблоко</span><span>Арбуз Дыня</span><span>Виноград Мята</span><span>Pinkman</span>
+            </div>
           </div>
         </div>
+        <figure class="drinks-photo"><img src="assets/var5/kvass-new-still-life.webp" alt="Банки кваса с фруктами и металлическими кубками" width="1426" height="1405" loading="lazy" decoding="async"></figure>
       </section>
 
-      <section class="drinks-card" aria-labelledby="drinks-characters-title">
-        <h2 id="drinks-characters-title">Как появились рыцари</h2>
-        <p>Начала с портрета, затем подобрала доспехи. Для каждого героя собрала лист персонажа с несколькими ракурсами, чтобы лицо и силуэт оставались узнаваемыми в разных сценах.</p>
-        <p>На примере Pinkman видно, как образ менялся от портрета до кадра на скалистом берегу. Рядом — натюрморт с банкой, ягодами и тёмным камнем из того же пейзажа.</p>
-        <div class="drinks-media drinks-media-4">
-          <img src="assets/var5/kvass-hd-portrait.webp" alt="Портрет героя Pinkman" width="1016" height="1443" loading="lazy" decoding="async">
-          <img src="assets/var5/kvass-hd-armor.webp" alt="Герой Pinkman в доспехах" width="1015" height="1441" loading="lazy" decoding="async">
-          <img src="assets/var5/kvass-hd-pinkman-can.webp" alt="Банка Pinkman с ягодами, грейпфрутом и тёмным камнем" width="1014" height="1440" loading="lazy" decoding="async">
-          <img src="assets/var5/kvass-hd-pinkman-coast.webp" alt="Рыцарь Pinkman на скалистом берегу" width="1017" height="1444" loading="lazy" decoding="async">
-        </div>
-      </section>
+      <figure class="drinks-photo drinks-banquet"><img src="assets/var5/kvass-new-banquet.webp" alt="Четыре вкуса кваса HT Reviews на пиршественном столе" width="2645" height="2045" loading="lazy" decoding="async"></figure>
 
-      <section class="drinks-card" aria-labelledby="drinks-final-title">
-        <h2 id="drinks-final-title">От дороги на турнир до общего тоста</h2>
-        <p>На крупных планах можно рассмотреть героев и этикетки. В общих кадрах рыцари едут на турнир и останавливаются на привал.</p>
-        <p>В финале они поднимают все четыре банки в одном тосте. Кадры я сгенерировала в Nano Banana и отретушировала в Photoshop.</p>
-        <div class="drinks-media">
-          <div class="drinks-media drinks-media-2">
-            <img src="assets/var5/kvass-hd-camp.webp" alt="Два рыцаря с квасом на привале" width="1947" height="1202" loading="lazy" decoding="async">
-            <img src="assets/var5/kvass-hd-tournament.webp" alt="Всадники у турнирных шатров" width="1948" height="1203" loading="lazy" decoding="async">
+      <section class="drinks-split drinks-concept" aria-labelledby="drinks-concept-title">
+        <figure class="drinks-photo"><img src="assets/var5/kvass-new-riders.webp" alt="Четверо рыцарей верхом на фоне холмов" width="1550" height="1450" loading="lazy" decoding="async"></figure>
+        <div class="drinks-card drinks-concept-copy">
+          <div class="drinks-concept-intro">
+            <div class="drinks-text-group">
+              <span class="drinks-label">Концепция фотосессии</span>
+              <h2 id="drinks-concept-title" class="drinks-display">Рыцарский турнир вкусов</h2>
+            </div>
+            <p>Рейтинг вкусов я представила как рыцарский турнир, на котором рыцари разных королевств сражаются за право войти в историю. Победили четверо, а король на этикетке стал знаком победы — этот вкус вошёл в четвёрку лучших.</p>
           </div>
-          <img src="assets/var5/kvass-hd-toast.webp" alt="Четыре рыцаря поднимают банки кваса в общем тосте" width="1893" height="908" loading="lazy" decoding="async">
+          <ol class="drinks-kingdoms">
+            <li><span class="drinks-number" aria-hidden="true">01</span><div><h3>Виноград Мята</h3><p>Горное королевство свежести</p></div></li>
+            <li><span class="drinks-number" aria-hidden="true">02</span><div><h3>Арбуз Дыня</h3><p>Южное солнечное королевство</p></div></li>
+            <li><span class="drinks-number" aria-hidden="true">03</span><div><h3>Двойное яблоко</h3><p>Лесное королевство</p></div></li>
+            <li><span class="drinks-number" aria-hidden="true">04</span><div><h3>Pinkman</h3><p>Королевство розового шторма</p></div></li>
+          </ol>
         </div>
       </section>
+
+      <figure class="drinks-photo drinks-camp"><img src="assets/var5/kvass-new-camp.webp" alt="Два рыцаря с квасом на привале" width="2645" height="1632" loading="lazy" decoding="async"></figure>
+
+      <section class="drinks-card drinks-models" aria-labelledby="drinks-models-title">
+        <div class="drinks-heading-grid">
+          <h2 class="drinks-display" id="drinks-models-title">Генерация моделей</h2>
+          <div class="drinks-models-copy">
+            <p class="drinks-lead">Начала с портретов, затем подобрала доспехи и собрала листы персонажей с несколькими ракурсами. Это помогло сохранить узнаваемость героев при смене локаций, поз и планов</p>
+            <div class="drinks-tags"><span>Nano Banana</span><span>Adobe Photoshop</span></div>
+          </div>
+        </div>
+        <div class="drinks-models-gallery">
+          <figure class="drinks-photo"><img src="assets/var5/kvass-new-portrait-profile.webp" alt="Портрет рыцаря в профиль" width="1600" height="2004" loading="lazy" decoding="async"></figure>
+          <figure class="drinks-photo"><img src="assets/var5/kvass-new-sheet-knight.webp" alt="Лист персонажа с доспехами и несколькими ракурсами" width="1510" height="2003" loading="lazy" decoding="async"></figure>
+          <figure class="drinks-photo"><img src="assets/var5/kvass-new-portrait-pinkman.webp" alt="Портрет героя Pinkman" width="1509" height="2003" loading="lazy" decoding="async"></figure>
+          <figure class="drinks-photo"><img src="assets/var5/kvass-new-sheet-pinkman.webp" alt="Лист персонажа Pinkman в доспехах" width="1505" height="2003" loading="lazy" decoding="async"></figure>
+        </div>
+      </section>
+
+      <div class="drinks-diptych">
+        <figure class="drinks-photo"><img src="assets/var5/kvass-new-pinkman-coast.webp" alt="Рыцарь Pinkman на скалистом берегу" width="1425" height="1846" loading="lazy" decoding="async"></figure>
+        <figure class="drinks-photo"><img src="assets/var5/kvass-new-pinkman-can.webp" alt="Банка Pinkman с ягодами, грейпфрутом и тёмным камнем" width="1425" height="1846" loading="lazy" decoding="async"></figure>
+      </div>
+
+      <figure class="drinks-photo drinks-toast"><img src="assets/var5/kvass-new-toast.webp" alt="Четыре рыцаря поднимают банки кваса в общем тосте" width="2645" height="1381" loading="lazy" decoding="async"></figure>
+
+      <div class="drinks-diptych">
+        <figure class="drinks-photo"><img src="assets/var5/kvass-new-grape-can.webp" alt="Банка «Виноград Мята» в латной перчатке на фоне красного бархата" width="1425" height="1846" loading="lazy" decoding="async"></figure>
+        <figure class="drinks-photo"><img src="assets/var5/kvass-new-grape-knight.webp" alt="Рыцарь «Винограда-мяты» с банкой кваса" width="1425" height="1846" loading="lazy" decoding="async"></figure>
+      </div>
     </article>
   </template>
 
