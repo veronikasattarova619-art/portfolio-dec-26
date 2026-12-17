@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
   <link rel="stylesheet" href="tokens.css?v=panel-insets">
-  <link rel="stylesheet" href="portfolio.css?v=kvass-layout-v3">
-  <script defer src="portfolio.js?v=drinks-v2"></script>
+  <link rel="stylesheet" href="portfolio.css?v=office-layout-v3">
+  <script defer src="portfolio.js?v=office-layout-v3"></script>
 </head>
 <body>
   <div class="mobile-scroll-frame scroll-frame">
@@ -329,38 +329,102 @@
     </section>
   </template>
 
-  <template id="office-story">
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Три колонки для страниц настроек</h2>
-        <p>В старой карточке товара основные поля, цены, изображение и дополнительные параметры занимали две широкие области. Границы между группами были слабо заметны, и нужное поле приходилось искать среди соседних настроек.</p>
-        <p>Карточка товара стала примером для других страниц с большим количеством настроек. Я разложила связанные поля по карточкам с заголовками и собрала их в три колонки. По заголовкам можно сразу сориентироваться, где что менять, даже если открываешь такую страницу впервые.</p>
-      </div>
-    </section>
+  <template id="office-case">
+    <article class="case-view drinks-case office-case">
+      <header class="drinks-case-header">
+        <img src="assets/var5/office-new-hero.webp" alt="" width="1788" height="933" class="drinks-case-background" fetchpriority="high">
+        <div class="drinks-heading-grid">
+          <div class="drinks-tags drinks-header-tags" aria-label="Информация о проекте">
+            <h1>YUMA Back Office</h1>
+            <span>Редизайн</span>
+            <span>Дизайн-система</span>
+            <span>2026</span>
+          </div>
+          <h2 class="drinks-display">О проекте</h2>
+          <p class="drinks-lead">YUMA Back Office — веб-приложение для управления ресторанным бизнесом: от настройки меню и складского учёта до управления персоналом и финансами</p>
+        </div>
+      </header>
 
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Цветовые роли вместо отдельных оттенков</h2>
-        <p>По подходу Александры Басовой я связала оттенки с ролями: текст, фон, граница, ошибка. Например, для поля с ошибкой в макете указываю роль цвета, а нужный оттенок подставляется из выбранной схемы. На четырёх версиях одной карточки товара видно, как меняется палитра, а назначение цветов сохраняется.</p>
-        <a class="case-link" href="https://uxdesign.cc/the-semantic-interface-palette-is-simple-09ef5349c0ca" target="_blank" rel="noopener">Статья «The semantic interface palette is simple»</a>
-      </div>
-    </section>
+      <section class="drinks-split drinks-task office-task" aria-labelledby="office-task-title">
+        <div class="drinks-card drinks-task-copy">
+          <div class="drinks-text-group">
+            <h2 class="drinks-label" id="office-task-title">Задача</h2>
+            <p class="drinks-lead">Упростить работу с настройками бэк-офиса и создать единую дизайн-систему для развития продукта</p>
+          </div>
+          <div class="drinks-text-group">
+            <h3 class="drinks-label">Решение</h3>
+            <p>Вместе с командой мы пересмотрели структуру страниц, обновили интерфейсные компоненты и сформировали единые правила оформления. Я отвечала за проработку решений в Figma: переработала экраны с уникальной структурой, собрала библиотеку компонентов и их состояний, разработала семантическую цветовую палитру с поддержкой разных брендов через режимы переменных (Variable Modes).</p>
+          </div>
+        </div>
+        <div class="office-people" aria-label="Пользователи бэк-офиса">
+          <div class="office-people-inner">
+            <div class="office-person">
+              <img src="assets/var5/office-new-owner.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+              <div class="office-person-copy">
+                <h3>Владелец бизнеса</h3>
+                <p>Оценить финансовые показатели и контролировать работу заведения</p>
+              </div>
+            </div>
+            <div class="office-person">
+              <img src="assets/var5/office-new-manager.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+              <div class="office-person-copy">
+                <h3>Управляющая рестораном</h3>
+                <p>Обновить меню, проверить остатки и организовать работу персонала</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Multi Select для разных страниц</h2>
-        <p>Если выбрано всего несколько значений, они видны прямо в форме как теги. У каждого есть крестик, чтобы убрать его на месте.</p>
-        <p>Для длинных списков я использовала кнопку с названием настройки и счётчиком. Например, в карточке товара она открывает окно «Доступность по магазинам». Слева можно найти магазины через поиск и добавить их по одному или все сразу. Справа собраны выбранные магазины. Любой из них можно убрать до сохранения.</p>
-        <p>Для кнопки я собрала пять состояний: обычное, при наведении, с ошибкой, с ошибкой при наведении и недоступное.</p>
-      </div>
-    </section>
+      <figure class="drinks-photo office-tablet">
+        <img src="assets/var5/office-new-tablet.webp" alt="Интерфейс бэк-офиса на планшете: график смен и сотрудники" width="1668" height="1147" loading="lazy" decoding="async">
+      </figure>
 
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Результат</h2>
-        <p>Собрала библиотеку компонентов, цветовые токены и гайды по их использованию. В библиотеке разделила интерфейсные иконки и иллюстрации модулей. Для новых экранов команда получила готовые состояния, а для разных брендов — способ менять акцентные цвета через токены.</p>
+      <div class="office-pair office-form-pair">
+        <figure class="drinks-photo"><img src="assets/var5/office-new-manager-photo.webp" alt="Управляющая кафе работает с планшетом" width="1503" height="1530" loading="lazy" decoding="async"></figure>
+        <figure class="drinks-photo"><img src="assets/var5/office-new-fields.webp" alt="Компоненты поля с множественным выбором в разных состояниях и пример формы" width="1252" height="1274" loading="lazy" decoding="async"></figure>
       </div>
-    </section>
+
+      <section class="drinks-card office-section office-structure" aria-labelledby="office-structure-title">
+        <div class="drinks-heading-grid">
+          <h2 class="drinks-display" id="office-structure-title">Структура настроек</h2>
+          <div class="office-section-copy">
+            <p class="drinks-lead">Единый принцип организации страниц с большим количеством настроек</p>
+            <p>Раньше параметры располагались без чёткой визуальной иерархии. В новой версии мы объединили связанные настройки в смысловые блоки с заголовками и распределили их по двум-трём колонкам. Такой подход упрощает навигацию внутри страницы и применим к разным разделам бэк-офиса.</p>
+          </div>
+        </div>
+        <div class="office-comparisons">
+          <figure class="drinks-photo"><img src="assets/var5/office-new-before.webp" alt="Прежняя структура страницы настроек" width="1503" height="965" loading="lazy" decoding="async"></figure>
+          <figure class="drinks-photo"><img src="assets/var5/office-new-after.webp" alt="Обновлённая структура страницы настроек с тремя колонками" width="1503" height="965" loading="lazy" decoding="async"></figure>
+        </div>
+      </section>
+
+      <figure class="drinks-photo office-laptop">
+        <img src="assets/var5/office-new-laptop.webp" alt="Бэк-офис на ноутбуке в интерьере кафе" width="1503" height="1123" loading="lazy" decoding="async">
+      </figure>
+
+      <div class="office-pair office-library-pair">
+        <figure class="drinks-photo"><img src="assets/var5/office-new-icons.webp" alt="Библиотека иллюстраций модулей бэк-офиса" width="1252" height="1066" loading="lazy" decoding="async"></figure>
+        <figure class="drinks-photo office-components"><img src="assets/var5/office-new-components.webp" alt="Компоненты, поля, кнопки, иконки, состояния и типографика дизайн-системы" width="1519" height="1260" loading="lazy" decoding="async"></figure>
+      </div>
+
+      <figure class="drinks-photo office-screens">
+        <img src="assets/var5/office-new-screens.webp" alt="Набор экранов и компонентов бэк-офиса в Figma" width="2283" height="869" loading="lazy" decoding="async">
+      </figure>
+
+      <section class="drinks-card office-section office-palette" aria-labelledby="office-palette-title">
+        <div class="drinks-heading-grid">
+          <h2 class="drinks-display" id="office-palette-title">Семантическая палитра</h2>
+          <div class="office-section-copy">
+            <p class="drinks-lead">Перестроила цветовую палитру на основе семантических токенов.</p>
+            <p>Базовая палитра хранит оттенки, а семантическая определяет их назначение в интерфейсе: фон, текст, граница, ошибка. За основу взяла подход Александры Басовой из статьи <a href="https://uxdesign.cc/the-semantic-interface-palette-is-simple-09ef5349c0ca" target="_blank" rel="noopener noreferrer">«The semantic interface palette is simple»</a>.</p>
+          </div>
+        </div>
+        <figure class="drinks-photo office-palette-image">
+          <img src="assets/var5/office-new-palette.webp" alt="Семантическая палитра: таблица цветовых токенов и примеры базовых цветов для бренда, текста, ошибок и состояний" width="2350" height="976" loading="lazy" decoding="async">
+        </figure>
+      </section>
+    </article>
   </template>
 
   <template id="game-story">
