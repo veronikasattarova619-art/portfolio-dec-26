@@ -1187,3 +1187,44 @@ img { display: block; }
   .offer-hero .offer-actions { padding-top: 8px; }
   .offer-page .offer-card { padding: var(--content-inset); }
 }
+
+/* Valuable Path — modular case, aligned with the supplied Figma layout. */
+.lst-case .drinks-case-header { background: #666b70; }
+.lst-case .drinks-case-header::before { background: rgb(0 0 0 / 30%); }
+.lst-case .drinks-label { color: #87878c; }
+.lst-brief-tags { flex-direction: column; align-items: flex-start; }
+.lst-brief-tags > span { max-width: 100%; text-align: left; justify-content: flex-start; overflow-wrap: anywhere; }
+.lst-box { background: #f4f7fe; }
+.lst-case .lst-box > img {
+  width: 190.03%; height: 135.03%; max-width: none;
+  left: -30.8%; top: -11.83%; object-fit: fill;
+}
+.lst-play { aspect-ratio: 1254 / 822; background: #d6d6d8; }
+.lst-play > img { position: absolute; width: 173.6%; height: 114%; max-width: none; left: -55.98%; top: 0; object-fit: fill; }
+.lst-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--frame-gap); }
+.lst-stat { display: grid; align-content: start; gap: clamp(18px,2.15cqw,27px); }
+.lst-stat .drinks-display { line-height: 1.15; }
+.lst-deck { aspect-ratio: 1254 / 705; background: #fff; }
+.lst-deck > img { position: absolute; width: 135.09%; height: 150.64%; max-width: none; top: 50%; left: 50%; transform: translate(-50%,-50%); object-fit: cover; }
+.lst-cards { display: grid; gap: clamp(40px,7cqw,88px); }
+.lst-cards-copy { display: grid; gap: 20px; }
+.lst-card-paragraphs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.lst-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.lst-gallery .drinks-photo { border-radius: 12px; background: #eef1f7; }
+.lst-humanity { grid-column: 1 / -1; aspect-ratio: 1174 / 1016; }
+.lst-integrity, .lst-engagement { aspect-ratio: 581 / 658; }
+.lst-integrity > img { position: absolute; width: 105.31%; height: 101.75%; max-width: none; left: -2.65%; top: .04%; object-fit: fill; }
+.lst-engagement > img { position: absolute; width: 106.87%; height: 103.31%; max-width: none; left: -6.01%; top: -.05%; object-fit: fill; }
+.lst-pieces { aspect-ratio: 1254 / 329; background: #fff; }
+.lst-pieces > img { position: absolute; width: 101.04%; height: 87.98%; max-width: none; left: 50%; top: 50%; transform: translate(-50%,-50%); object-fit: fill; }
+@container drinks-case (max-width: 850px) {
+  .lst-card-paragraphs { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .lst-cards { gap: 32px; }
+  .lst-case .lst-box > img { width: 190.03%; height: 135.03%; }
+}
+@container drinks-case (max-width: 560px) {
+  .lst-stats { grid-template-columns: minmax(0,1fr); }
+  .lst-stat { gap: 12px; }
+  .lst-gallery { gap: 12px; }
+  .lst-case .drinks-case-header { min-height: 410px; }
+}

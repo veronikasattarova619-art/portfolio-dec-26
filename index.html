@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
   <link rel="stylesheet" href="tokens.css?v=panel-insets">
-  <link rel="stylesheet" href="portfolio.css?v=experience-popover">
-  <script defer src="portfolio.js?v=experience-popover"></script>
+  <link rel="stylesheet" href="portfolio.css?v=lst-modular">
+  <script defer src="portfolio.js?v=lst-modular"></script>
 </head>
 <body>
   <div class="mobile-scroll-frame scroll-frame">
@@ -438,49 +438,73 @@
     </article>
   </template>
 
-  <template id="game-story">
-    <section class="case-section">
-      <h2>Как различить карточки в колоде</h2>
-      <div class="case-text-pair">
-        <p class="case-text">У каждой категории есть название, цвет и своё здание. Например, на синей «Порядочности» изображена Биржа, на терракотовой «Увлечённости» — дом Розенштейна, на зелёной «Человечности» — усадьба «Пенаты». Цвет позволяет быстро различить категории, а силуэт здания даёт каждой свой образ.</p>
-        <p class="case-text">На всех карточках заголовок расположен сверху, здание занимает основную часть, а логотип стоит внизу. Единая компоновка и графика в духе чертежей связывают разные категории в одну колоду.</p>
-      </div>
-      <div class="case-photo-grid case-photo-grid-three game-card-photos">
-        <figure class="case-photo">
-          <img src="assets/var5/game-city.webp" alt="Синяя карточка «Порядочность» на фоне Биржи" width="1287" height="1500" loading="lazy" decoding="async">
-        </figure>
-        <figure class="case-photo">
-          <img src="assets/var5/game-card-engagement-location.webp" alt="Терракотовая карточка «Увлечённость» на фоне дома Розенштейна" width="874" height="959" loading="lazy" decoding="async">
-        </figure>
-        <figure class="case-photo">
-          <img src="assets/var5/game-card-humanity-location.webp" alt="Зелёная карточка «Человечность» на фоне усадьбы «Пенаты»" width="1200" height="1145" loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </section>
+  <template id="game-case">
+    <article class="case-view drinks-case lst-case">
+      <header class="drinks-case-header">
+        <img src="assets/var5/game-new-hero.webp" alt="" width="2435" height="1877" class="drinks-case-background" fetchpriority="high">
+        <div class="drinks-heading-grid">
+          <div class="drinks-tags drinks-header-tags" aria-label="Информация о проекте">
+            <h1>Настольная игра «Ценный путь»</h1>
+            <span>Графический дизайн</span><span>Полиграфия</span><span>2024</span>
+          </div>
+          <h2 class="drinks-display">О проекте</h2>
+          <p class="drinks-lead">Настольная игра «Ценный путь» — продукт компании TSQ Consulting, разработанный для закрепления корпоративной культуры и популяризации ценностей внутри компании</p>
+        </div>
+      </header>
 
-<section class="case-section no-divider">
-      <div class="case-text">
-        <h2>Петербург на игровом поле</h2>
-        <p>Для поля команда взяла 3D-карту Петербурга. Из двух вариантов оформления заказчик выбрал приглушённую палитру и стилизацию под архитектурный генплан. Маршрут заканчивается у головного офиса Ленстройтреста. Это же здание использовали для фишки дилера, которую передают в начале каждого раунда.</p>
-      </div>
-        <figure class="case-photo">
-          <img src="assets/var5/game-board-final.webp" alt="Готовое игровое поле с цветными маршрутами" width="2048" height="1572" loading="lazy" decoding="async">
-        </figure>
-    </section>
+      <section class="drinks-split drinks-task lst-task" aria-labelledby="lst-task-title">
+        <div class="drinks-card drinks-task-copy">
+          <div class="drinks-text-group">
+            <h2 class="drinks-label" id="lst-task-title">Задача</h2>
+            <p class="drinks-lead">Оформить визуальные материалы игры на основе фирменного стиля клиента и концепции игры, подготовить файлы для печати</p>
+          </div>
+          <div class="drinks-task-bottom">
+            <div class="drinks-text-group">
+              <h3 class="drinks-label">Концепция игры</h3>
+              <p>В Петербург были приглашены лучшие архитекторы и градостроители со всей России, чтобы показать свои профессиональные задумки и воплотить их в жизнь, застраивая город</p>
+            </div>
+            <div class="drinks-text-group">
+              <h3 class="drinks-label">Вводные от команды</h3>
+              <div class="drinks-tags lst-brief-tags">
+                <span>Игровое поле — детализированная карта Петербурга</span>
+                <span>Отразить достопримечательности и главный офис компании</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="drinks-photo lst-box"><img src="assets/var5/game-new-box.webp" alt="Коробка настольной игры «Ценный путь»" width="2200" height="1540" loading="lazy" decoding="async"></figure>
+      </section>
 
-<section class="case-section no-divider">
-      <div class="case-text">
-        <h2>Результат</h2>
-        <p>За три месяца команда подготовила поле, коробку, правила и больше 150 карточек. Мастерская «Легко-Легко» изготовила керамические фишки в форме петербургских зданий. По данным TSQ Consulting, заказчик получил пять комплектов и редактируемые макеты. Это позволяет добавлять задания и допечатывать колоду.</p>
-        <a class="case-link" href="https://tsqconsulting.ru/cases/lenstroytrest" target="_blank" rel="noopener">Кейс команды TSQ Consulting</a>
-      </div>
-      <figure class="case-photo">
-        <img src="assets/var5/game-board-with-pieces.webp" alt="Керамические фишки в форме зданий на игровом поле «Ценного пути»" width="1867" height="1007" loading="lazy" decoding="async">
-      </figure>
-      <figure class="case-photo">
-        <img src="assets/var5/game-ceramic-pieces.gif" alt="Анимация керамических фишек в форме петербургских зданий" width="1031" height="236" loading="lazy" decoding="async">
-      </figure>
-    </section>
+      <figure class="drinks-photo lst-play"><img src="assets/var5/game-new-play.webp" alt="Игровое поле с картой Петербурга и карточками корпоративных ценностей" width="2247" height="975" loading="lazy" decoding="async"></figure>
+
+      <section class="lst-stats" aria-label="Проект в цифрах">
+        <div class="drinks-card lst-stat"><h2 class="drinks-display">6</h2><p>человек из команды TSQ участвовали в реализации: лидер проекта, методолог, проектный менеджер, корректор, 2 дизайнера</p></div>
+        <div class="drinks-card lst-stat"><h2 class="drinks-display">3</h2><p>месяца заняла вся работа над проектом</p></div>
+        <div class="drinks-card lst-stat"><h2 class="drinks-display">150+</h2><p>карточек — элементов игры было разработано экспертами TSQ</p></div>
+      </section>
+
+      <figure class="drinks-photo lst-deck"><img src="assets/var5/game-new-deck.webp" alt="Карточки разных категорий основной колоды «Ценный путь»" width="3000" height="1881" loading="lazy" decoding="async"></figure>
+
+      <section class="drinks-card lst-cards" aria-labelledby="lst-cards-title">
+        <div class="drinks-heading-grid">
+          <h2 class="drinks-display" id="lst-cards-title">Игровые карты</h2>
+          <div class="lst-cards-copy">
+            <p class="drinks-lead">Визуальная концепция карт основана на архитектурных стилях, которые отражают категории основной колоды, каждая из которых связана с ценностями, развиваемыми в игре</p>
+            <div class="lst-card-paragraphs">
+              <p>В процессе разработки был выбран стиль архитектурных чертежей — лаконичный и подчёркивающий связь с темой строительства.</p>
+              <p>Вместо абстрактных зданий команда предложила перейти к реальным постройкам Петербурга, что сделало визуал ближе к игре и самому городу.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lst-gallery">
+          <figure class="drinks-photo lst-humanity"><img src="assets/var5/game-new-humanity.webp" alt="Карточка «Человечность» на фоне усадьбы «Пенаты»" width="1585" height="1372" loading="lazy" decoding="async"></figure>
+          <figure class="drinks-photo lst-integrity"><img src="assets/var5/game-new-integrity.webp" alt="Карточка «Порядочность» на фоне Биржи" width="1737" height="1904" loading="lazy" decoding="async"></figure>
+          <figure class="drinks-photo lst-engagement"><img src="assets/var5/game-new-engagement.webp" alt="Карточка «Увлечённость» на фоне дома Розенштейна" width="1742" height="1904" loading="lazy" decoding="async"></figure>
+        </div>
+      </section>
+
+      <figure class="drinks-photo lst-pieces"><img src="assets/var5/game-new-pieces.gif" alt="Анимация керамических фишек в виде петербургских зданий" width="1611" height="368" loading="lazy" decoding="async"></figure>
+    </article>
   </template>
 
   <template id="smile-story">
