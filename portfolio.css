@@ -793,7 +793,7 @@ img { display: block; }
   justify-content: center;
   border: 1px solid #1a1a1a33;
   min-height: 32px;
-  padding: 5px 15px;
+  padding: 7px 15px 3px;
   border-radius: var(--pill-radius);
   font: 500 var(--drinks-body-size)/1.2 var(--body-font);
   letter-spacing: -.01em;
