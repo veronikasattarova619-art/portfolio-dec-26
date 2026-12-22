@@ -799,6 +799,7 @@ img { display: block; }
   letter-spacing: -.01em;
   color: var(--drinks-label-color);
 }
+.drinks-case .drinks-tags:not(.drinks-header-tags) > span { color: inherit; font-weight: 400; }
 .drinks-case .drinks-header-tags > :is(span,h1) {
   color: inherit;
   border-color: #ffffff6e;
