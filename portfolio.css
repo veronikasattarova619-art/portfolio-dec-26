@@ -1237,3 +1237,60 @@ img { display: block; }
   .lst-gallery { gap: 12px; }
   .lst-case .drinks-case-header { min-height: 410px; }
 }
+
+/* СМАИЛ — modular portfolio case (Figma 322:4624). */
+.smile-case .drinks-case-header { background: #454832; }
+.smile-case .drinks-case-header::before {
+  background: linear-gradient(180deg, rgb(0 0 0 / 48%), rgb(0 0 0 / 27%) 65%, rgb(0 0 0 / 18%));
+}
+.smile-case .drinks-case-background { object-position: center; }
+.smile-team { background: #f5f4ef; }
+.smile-case .smile-team > img { object-position: center; }
+.smile-responsive {
+  aspect-ratio: 1255 / 1625;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg,#2f3820,#111611);
+}
+.smile-case .smile-responsive > img {
+  width: 70.12%; height: auto; object-fit: contain;
+}
+.smile-visual {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  overflow: clip; border-radius: var(--card-radius); background: white;
+}
+.smile-visual > div {
+  aspect-ratio: 627.5 / 617;
+  background-image: url("assets/var5/smile-new-palette.png");
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+}
+.smile-visual-type { background-position: left center; }
+.smile-visual-colors { background-position: right center; }
+.smile-channels {
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 3.2cqw; padding: 9.5cqw 10.1cqw;
+  border-radius: var(--card-radius); overflow: clip;
+  background: linear-gradient(145deg,#f3f6e5,#e6ebd2);
+}
+.smile-channels > img { width: 73%; height: auto; align-self: flex-start; display: block; }
+.smile-channels > img + img { align-self: flex-end; }
+.smile-benefits { aspect-ratio: 1255 / 1221; background: #596344; }
+.smile-consultation { min-height: 49.16cqw; }
+.smile-phone, .smile-form { aspect-ratio: 625.5 / 617; }
+.smile-form { background: #f9f6f1; }
+.smile-proposal { aspect-ratio: 1255 / 1081; background: #1f1a16; }
+.smile-case .smile-benefits > img, .smile-case .smile-proposal > img { object-fit: contain; }
+@container drinks-case (max-width: 850px) {
+  .smile-visual { grid-template-columns: minmax(0,1fr); }
+  .smile-visual > div { background-size: 200% 100%; }
+  .smile-channels { padding: 9cqw 7cqw; gap: 6cqw; }
+  .smile-channels > img { width: 100%; }
+  .smile-case .smile-responsive > img { width: 88%; }
+  .smile-responsive { aspect-ratio: 1255 / 1450; }
+}
+@container drinks-case (max-width: 540px) {
+  .smile-case .drinks-case-header { min-height: 500px; }
+  .smile-case .drinks-case-background { object-position: 32% center; }
+  .smile-case .smile-form > img { object-fit: cover; width: 100%; height: 100%; }
+}
