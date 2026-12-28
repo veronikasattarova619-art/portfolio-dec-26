@@ -1305,7 +1305,8 @@ img { display: block; }
 .yuma-panel { position: relative; margin: 0; min-width: 0; overflow: clip; border-radius: var(--card-radius); background: #f7f6f3; }
 .yuma-panel img, .yuma-delivery img { display: block; }
 .yuma-home { aspect-ratio: 1255 / 1402; display: grid; place-items: center; }
-.yuma-home > img { width: 66.2%; height: auto; }
+.yuma-home-inner { position: relative; width: 66.2%; }
+.yuma-home-inner > img { display: block; width: 100%; height: auto; }
 @font-face {
   font-family: "Bounded";
   src: url("assets/var5/Bounded-SemiBold.otf") format("opentype");
@@ -1333,7 +1334,7 @@ img { display: block; }
 .yuma-yellow { grid-column: 2 / 4; background: #fbe147; }
 .yuma-dark { background: #282728; color: white; }
 .yuma-gold { background: #ffcd2b; }
-.yuma-pages { aspect-ratio: 1255 / 1821; background: #f7f6f3; }
+.yuma-pages { aspect-ratio: 1255 / 2063; background: #f7f6f3; }
 .yuma-pages > img, .yuma-pages > .yuma-mockup { position: absolute; height: auto; }
 .yuma-mockup { aspect-ratio: 1169 / 1043; }
 .yuma-mockup > img:first-child { width: 100%; height: auto; }
@@ -1342,9 +1343,9 @@ img { display: block; }
 .yuma-cards-motion { left: 8.896493%; top: 54.170662%; width: 82.206%; }
 .yuma-footer-motion { left: 3.849444%; top: 5.369127%; width: 92.386655%; }
 @media (prefers-reduced-motion: reduce) { .yuma-motion { display: none; } }
-.yuma-products { z-index: 2; width: 60.87%; left: 28.75%; top: 4.76%; }
-.yuma-footer { z-index: 1; width: 60.87%; left: 10.51%; top: 36.33%; }
-.yuma-bakery-product { z-index: 0; width: 100%; top: 69.14%; left: 0; }
+.yuma-products { z-index: 2; width: 60.87%; left: 28.75%; top: 2.665%; }
+.yuma-footer { z-index: 1; width: 60.87%; left: 10.51%; top: 34.658%; }
+.yuma-bakery-product { z-index: 0; width: 100%; top: 71.983%; left: 0; }
 .yuma-grid { --grid-field-left: 8.605578%; --grid-field-right: 8.525896%; --grid-gap: 1.2749cqw; aspect-ratio: 1255 / 1204; background: #292926; color: white; isolation: isolate; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--grid-gap); padding-inline: var(--grid-field-left) var(--grid-field-right); align-items: start; }
 .yuma-grid-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -3; }
 .yuma-grid::before { position: absolute; inset: 0; content: ''; background: rgb(0 0 0 / 60%); z-index: -2; }
@@ -1385,14 +1386,14 @@ img { display: block; }
   .yuma-case .drinks-case-header::before { background: rgb(0 0 0 / 48%); }
   .yuma-task-tags > span { padding-inline: 9px; font-size: 13px; }
   .yuma-home { aspect-ratio: 1255 / 1470; }
-  .yuma-home > img { width: 88%; }
+  .yuma-home-inner { width: 88%; }
   .yuma-visual { grid-template-columns: minmax(0,1fr); }
   .yuma-swatch { padding: 4.5cqw; font-size: 13px; }
   .yuma-swatch h2 { font-size: 15px; }
-  .yuma-pages { aspect-ratio: 1255 / 2420; }
+  .yuma-pages { aspect-ratio: 1255 / 2525; }
   .yuma-products, .yuma-footer { width: 79%; }
-  .yuma-products { top: 4%; left: 18%; }
-  .yuma-footer { top: 36%; left: 2%; }
+  .yuma-products { top: 3.76%; left: 18%; }
+  .yuma-footer { top: 38.02%; left: 2%; }
   .yuma-bakery-product { top: auto; bottom: 0; }
   .yuma-grid { aspect-ratio: auto; padding: var(--content-inset) var(--grid-field-right) 7% var(--grid-field-left); row-gap: 18px; grid-template-rows: auto; }
   .yuma-grid-title { position: relative; inset: auto; grid-column: 1 / -1; margin-left: calc(var(--content-inset) - 8.605578cqw); }
@@ -1408,3 +1409,83 @@ img { display: block; }
   .yuma-delivery-screen { aspect-ratio: 836 / 568; }
   .yuma-delivery-screen > img { width: 92%; }
 }
+
+/* Approved live motion — scaled within the original mockup images. */
+  .yh {
+    --u: calc(100cqw / 525);             /* 1 px макета */
+    --yh-accent: #FBE147;
+    --yh-ink: #1E1E1E;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 525 / 376;
+    container-type: inline-size;
+    font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--yh-ink);
+  }
+  .yh *, .yh *::before, .yh *::after { box-sizing: border-box; }
+
+  .yh-col {
+    position: absolute; top: calc(1 * var(--u));
+    width: calc(146 * var(--u)); height: calc(375 * var(--u));
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 21%, #000 79%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 21%, #000 79%, transparent 100%);
+  }
+  .yh-col--l { left: 0; }
+  .yh-col--r { left: calc(379 * var(--u)); }
+  .yh-track { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+  .yh-card {
+    display: block;
+    width: calc(146 * var(--u)); height: calc(144 * var(--u));
+    margin-bottom: calc(10 * var(--u));
+    border-radius: calc(14 * var(--u));
+    object-fit: cover;
+  }
+
+  .yh-owner {
+    position: absolute; left: calc(156 * var(--u)); top: 0;
+    width: calc(213 * var(--u)); height: calc(376 * var(--u));
+    border-radius: calc(15.49 * var(--u));
+    overflow: hidden;
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+  .yh-owner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* тосты с фактами */
+  .yh-feed { position: absolute; left: calc(12 * var(--u)); bottom: calc(12 * var(--u));
+             width: calc(189 * var(--u)); height: calc(46 * var(--u)); }
+  .yh-toast {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; gap: calc(8 * var(--u));
+    padding: 0 calc(10 * var(--u));
+    border-radius: calc(10 * var(--u));
+    background: #fff;
+    box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) calc(-6 * var(--u)) rgba(20,20,20,.28);
+    transform-origin: 50% 0;
+    will-change: transform, opacity;
+  }
+  .yh-toast__icon {
+    flex: none; width: calc(24 * var(--u)); height: calc(24 * var(--u));
+    border-radius: calc(6 * var(--u));
+    background: var(--yh-accent);
+    display: grid; place-items: center;
+  }
+  .yh-toast__icon svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); display: block; }
+  .yh-toast__text { font-size: calc(11 * var(--u)); line-height: calc(13 * var(--u)); font-weight: 500; letter-spacing: -.005em; white-space: nowrap; }
+
+
+.yuma-home-inner .yh { position: absolute; left: 49.32%; top: 10.76%; width: 40.81%; aspect-ratio: 525/376; background: #fff; isolation: isolate; pointer-events: none; }
+.yuma-home-inner .yh::before { content: ''; position: absolute; inset: -1px; background: white; z-index: -1; }
+.yuma-products { isolation: isolate; }
+.yuma-products .flip-card { position: absolute; perspective: 850px; container-type: inline-size; z-index: 1; pointer-events: none; }
+.yuma-products .flip-card[data-active="true"] { z-index: 2; }
+.yuma-products .flip-card::before { content: ''; position: absolute; inset: -.5%; background: #fff; z-index: -1; }
+.yuma-products .flip-inner { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.yuma-products .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 6.5% / 4.5%; overflow: hidden; background-position: center; background-size: 100% 100%; }
+.yuma-products .back { transform: rotateY(180deg); background-color: #272727; }
+.yuma-products .erase { position: absolute; background: #272727; display: block; }
+.yuma-products .vector { position: absolute; display: flex; align-items: center; justify-content: center; }
+.yuma-products .vector svg { width: 100%; height: 100%; display: block; }
+.yuma-products .pointer { position: absolute; width: 2.4%; height: auto; aspect-ratio: 26/34; z-index: 4; filter: drop-shadow(0 1px 1px #0003); pointer-events: none; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .yuma-home-inner .yh, .yuma-products .flip-card, .yuma-products .pointer { display: none; } }

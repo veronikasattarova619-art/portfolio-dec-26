@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="portfolio.css?v=yuma-grid-motion-v2-20261228">
+  <link rel="stylesheet" href="portfolio.css?v=yuma-live-motion-20261228">
   <script defer src="portfolio.js?v=yuma-case-20261228"></script>
 </head>
 <body>
@@ -644,7 +644,7 @@
         </div>
         <figure class="drinks-photo yuma-owner"><img src="assets/var5/yuma-new-owner.webp" alt="Владелец кафе на сайте YUMAPOS" width="1806" height="1295" loading="lazy" decoding="async"></figure>
       </section>
-      <figure class="yuma-panel yuma-home"><img src="assets/var5/yuma-new-home.webp" alt="Главная страница сайта YUMAPOS в окне браузера" width="1257" height="1682" loading="lazy" decoding="async"></figure>
+      <figure class="yuma-panel yuma-home"><div class="yuma-home-inner"><img src="assets/var5/yuma-new-home.webp" alt="Главная страница сайта YUMAPOS в окне браузера" width="1257" height="1682" loading="lazy" decoding="async"></div></figure>
       <section class="drinks-split yuma-visual" aria-label="Типографика и цветовая палитра сайта">
         <section class="yuma-panel yuma-type" aria-label="Типографика сайта">
           <img class="yuma-type-pattern" src="assets/var5/yuma-new-type.webp" alt="" width="626" height="568" loading="lazy" decoding="async">
@@ -663,7 +663,6 @@
       <section class="yuma-panel yuma-pages" aria-label="Продуктовые блоки и футер сайта">
         <div class="yuma-mockup yuma-products">
           <img src="assets/var5/yuma-new-products.webp" alt="Раздел продуктов и возможностей для заведений" width="1169" height="1043" loading="lazy" decoding="async">
-          <picture class="yuma-motion yuma-cards-motion"><source srcset="assets/var5/yuma-cards-motion-v2.webp" type="image/webp"><img src="assets/var5/yuma-cards-motion-v2.gif" alt="" width="961" height="390" loading="lazy" decoding="async"></picture>
         </div>
         <div class="yuma-mockup yuma-footer">
           <img src="assets/var5/yuma-new-footer.webp" alt="Финальный блок призыва к действию и футер" width="1169" height="1043" loading="lazy" decoding="async">
@@ -853,5 +852,15 @@
       </section>
     </article>
   </template>
+<script type="module">
+  const projects = document.querySelector('#projects');
+  let motionModule;
+  function startYumaMotion(){
+    const view=projects?.querySelector('.yuma-case');
+    if(!view||view.dataset.motionMounted)return;
+    (motionModule ||= import('./assets/var5/yuma-live-motion.js?v=20261228')).then(m=>m.mountYumaMotion(view)).catch(console.error);
+  }
+  if(projects){new MutationObserver(startYumaMotion).observe(projects,{childList:true});startYumaMotion();}
+</script>
 </body>
 </html>
