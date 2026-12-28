@@ -1319,7 +1319,13 @@ img { display: block; }
 .yuma-dark { background: #282728; color: white; }
 .yuma-gold { background: #ffcd2b; }
 .yuma-pages { aspect-ratio: 1255 / 1821; background: #f7f6f3; }
-.yuma-pages > img { position: absolute; height: auto; }
+.yuma-pages > img, .yuma-pages > .yuma-mockup { position: absolute; height: auto; }
+.yuma-mockup { aspect-ratio: 1169 / 1043; }
+.yuma-mockup > img:first-child { width: 100%; height: auto; }
+.yuma-motion { position: absolute; height: auto; pointer-events: none; }
+.yuma-cards-motion { left: 8.896493%; top: 54.170662%; width: 40.975193%; }
+.yuma-footer-motion { left: 3.849444%; top: 5.369127%; width: 92.386655%; }
+@media (prefers-reduced-motion: reduce) { .yuma-motion { display: none; } }
 .yuma-products { z-index: 1; width: 60.7%; left: 32.8%; top: 4.2%; }
 .yuma-footer { z-index: 2; width: 60.7%; left: 5.9%; top: 32.4%; }
 .yuma-bakery-product { z-index: 0; width: 100%; bottom: 0; left: 0; }
