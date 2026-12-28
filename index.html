@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вероника Саттарова — портфолио</title>
   <link rel="stylesheet" href="tokens.css?v=panel-insets">
-  <link rel="stylesheet" href="portfolio.css?v=yuma-motion-20261228">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="portfolio.css?v=yuma-grid-type-20261228">
   <script defer src="portfolio.js?v=yuma-case-20261228"></script>
 </head>
 <body>
@@ -643,7 +646,12 @@
       </section>
       <figure class="yuma-panel yuma-home"><img src="assets/var5/yuma-new-home.webp" alt="Главная страница сайта YUMAPOS в окне браузера" width="1257" height="1682" loading="lazy" decoding="async"></figure>
       <section class="drinks-split yuma-visual" aria-label="Типографика и цветовая палитра сайта">
-        <figure class="yuma-panel yuma-type"><img src="assets/var5/yuma-new-type.webp" alt="Типографика: Bounded SemiBold, Onest Regular и Medium. Фирменный модульный паттерн." width="626" height="568" loading="lazy" decoding="async"></figure>
+        <section class="yuma-panel yuma-type" aria-label="Типографика сайта">
+          <img class="yuma-type-pattern" src="assets/var5/yuma-new-type.webp" alt="" width="626" height="568" loading="lazy" decoding="async">
+          <h2 class="yuma-type-label">Типографика</h2>
+          <div class="yuma-type-bounded"><p>Bounded</p><span>SemiBold</span></div>
+          <div class="yuma-type-onest"><p>Onest</p><span>Regular / Medium</span></div>
+        </section>
         <div class="yuma-palette" aria-label="Цветовая палитра">
           <div class="yuma-swatch yuma-white"><h2>Цветовая палитра</h2><div><b>Surface / Default</b><span>#FFFFFF</span></div></div>
           <div class="yuma-swatch yuma-subtle"><div><b>Surface / Subtle</b><span>#F7F6F3</span></div></div>
@@ -665,7 +673,7 @@
       </section>
       <section class="yuma-panel yuma-grid" aria-labelledby="yuma-grid-title">
         <img class="yuma-grid-bg" src="assets/var5/yuma-new-grid-bg.webp" alt="" width="1799" height="1805" loading="lazy" decoding="async">
-        <div class="yuma-grid-lines" aria-hidden="true"></div>
+        <div class="yuma-grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="yuma-grid-head"><h2 id="yuma-grid-title">Сетка</h2><dl><div><dt>Колонок</dt><dd>12</dd></div><div><dt>Поля</dt><dd>80 px</dd></div><div><dt>Между колонками</dt><dd>16 px</dd></div></dl></div>
         <figure class="yuma-grid-price"><img src="assets/var5/yuma-new-pricing.webp" alt="Страница стоимости" width="1195" height="1391" loading="lazy" decoding="async"><figcaption>Стоимость</figcaption></figure>
         <figure class="yuma-grid-baker"><img src="assets/var5/yuma-new-baker.webp" alt="Страница планшета пекаря" width="1195" height="1267" loading="lazy" decoding="async"><figcaption>Планшет пекаря</figcaption></figure>
