@@ -1337,32 +1337,35 @@ img { display: block; }
 .yuma-pages > img, .yuma-pages > .yuma-mockup { position: absolute; height: auto; }
 .yuma-mockup { aspect-ratio: 1169 / 1043; }
 .yuma-mockup > img:first-child { width: 100%; height: auto; }
-.yuma-motion { position: absolute; height: auto; pointer-events: none; }
-.yuma-cards-motion { left: 8.896493%; top: 54.170662%; width: 40.975193%; }
+.yuma-motion { position: absolute; height: auto; pointer-events: none; display: block; }
+.yuma-motion > img { width: 100%; height: auto; }
+.yuma-cards-motion { left: 8.896493%; top: 54.170662%; width: 82.206%; }
 .yuma-footer-motion { left: 3.849444%; top: 5.369127%; width: 92.386655%; }
 @media (prefers-reduced-motion: reduce) { .yuma-motion { display: none; } }
-.yuma-products { z-index: 1; width: 60.7%; left: 32.8%; top: 4.2%; }
-.yuma-footer { z-index: 2; width: 60.7%; left: 5.9%; top: 32.4%; }
-.yuma-bakery-product { z-index: 0; width: 100%; bottom: 0; left: 0; }
-.yuma-grid { --grid-field: 5.555556%; --grid-gap: 1.111111cqw; aspect-ratio: 1255 / 1204; background: #292926; color: white; isolation: isolate; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--grid-gap); padding-inline: var(--grid-field); align-items: start; }
+.yuma-products { z-index: 2; width: 60.87%; left: 28.75%; top: 4.76%; }
+.yuma-footer { z-index: 1; width: 60.87%; left: 10.51%; top: 36.33%; }
+.yuma-bakery-product { z-index: 0; width: 100%; top: 69.14%; left: 0; }
+.yuma-grid { --grid-field-left: 8.605578%; --grid-field-right: 8.525896%; --grid-gap: 1.2749cqw; aspect-ratio: 1255 / 1204; background: #292926; color: white; isolation: isolate; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--grid-gap); padding-inline: var(--grid-field-left) var(--grid-field-right); align-items: start; }
 .yuma-grid-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -3; }
 .yuma-grid::before { position: absolute; inset: 0; content: ''; background: rgb(0 0 0 / 60%); z-index: -2; }
-.yuma-grid-lines { position: absolute; inset: 0 var(--grid-field); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); z-index: -1; pointer-events: none; }
+.yuma-grid-lines { position: absolute; inset: 0 var(--grid-field-right) 0 var(--grid-field-left); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); z-index: -1; pointer-events: none; }
 .yuma-grid-lines > span { border-inline: 1px solid rgb(255 255 255 / 15%); }
-.yuma-grid-head { position: absolute; top: 3.2%; left: var(--grid-field); right: var(--grid-field); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; font-size: clamp(11px,1.28cqw,16px); }
-.yuma-grid-head h2 { font-size: inherit; font-weight: 500; }
-.yuma-grid-head dl { display: flex; gap: 2.2cqw; margin: 0; }
-.yuma-grid-head dl > div { display: flex; flex-direction: column-reverse; }
-.yuma-grid-head dt { opacity: .65; font-size: .8em; }
-.yuma-grid-head dd { margin: 0; }
+.yuma-grid-title { position: absolute; top: var(--content-inset); left: var(--content-inset); color: #fff; }
+.yuma-grid-stats { grid-column: 10 / 13; grid-row: 1; position: relative; top: calc(var(--content-inset) + 10px); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--grid-gap); margin: 0; line-height: 1.21; font-size: clamp(11px,1.1155cqw,14px); }
+.yuma-grid-stats > div { display: flex; flex-direction: column-reverse; }
+.yuma-grid-stats dt { opacity: .65; }
+.yuma-grid-stats dd { margin: 0; }
 /* Grid tracks represent the visible browser edges, not the transparent PNG margins. */
 .yuma-grid figure { position: relative; grid-row: 1; margin: 0; min-width: 0; width: 100%; }
 .yuma-grid figure img { width: 111.06%; max-width: none; margin-left: -5.483%; height: auto; }
-.yuma-grid figcaption { margin: -1.5% 0 0; font-size: clamp(9px,1.1cqw,14px); color: #fffc; }
-.yuma-grid-price { grid-column: 1 / 4; width: calc(200% + var(--grid-gap)) !important; justify-self: end; top: 16.9%; }
-.yuma-grid-price figcaption { text-align: right; }
-.yuma-grid-baker { grid-column: 4 / 10; top: 29.5%; }
-.yuma-grid-kitchen { grid-column: 10 / 13; width: calc(200% + var(--grid-gap)) !important; justify-self: start; top: 16.9%; }
+.yuma-grid figcaption { margin: -5.55% 0 0; font-size: clamp(11px,1.1155cqw,14px); line-height: 1.21; color: #fff; }
+.yuma-grid-price { grid-column: 1 / 4; width: calc(200% + var(--grid-gap)) !important; justify-self: end; top: 16.1533cqw; }
+.yuma-grid-price figcaption { margin-left: calc(50% + var(--grid-gap)/2); text-align: left; }
+.yuma-grid-baker { grid-column: 4 / 10; top: 31.0538cqw; }
+.yuma-grid-kitchen { grid-column: 10 / 13; width: calc(200% + var(--grid-gap)) !important; justify-self: start; top: 16.1533cqw; }
+.yuma-grid-measure { position: absolute; inset-inline: 0; top: -2.05cqw; color: #fff; font-size: clamp(11px,1.1155cqw,14px); line-height: 1.21; text-align: center; }
+.yuma-grid-measure span { display: block; }
+.yuma-grid-measure::after { content: ''; display: block; height: .88cqw; border-inline: 1px solid currentColor; background: linear-gradient(transparent calc(50% - .5px),currentColor calc(50% - .5px),currentColor calc(50% + .5px),transparent calc(50% + .5px)); }
 .yuma-bakery { aspect-ratio: 1255 / 1287; }
 .yuma-bakery-detail { position: absolute; width: 76%; height: auto; top: 9.0%; left: 12%; }
 .yuma-baker-cutout { position: absolute; width: 84.7%; height: auto; right: -11%; bottom: 0; }
@@ -1386,15 +1389,19 @@ img { display: block; }
   .yuma-visual { grid-template-columns: minmax(0,1fr); }
   .yuma-swatch { padding: 4.5cqw; font-size: 13px; }
   .yuma-swatch h2 { font-size: 15px; }
-  .yuma-pages { aspect-ratio: 1255 / 2000; }
+  .yuma-pages { aspect-ratio: 1255 / 2420; }
   .yuma-products, .yuma-footer { width: 79%; }
   .yuma-products { top: 4%; left: 18%; }
-  .yuma-footer { top: 34%; left: 2%; }
-  .yuma-grid { aspect-ratio: auto; padding: 7% var(--grid-field); row-gap: 18px; grid-template-rows: auto; }
-  .yuma-grid-head { position: relative; inset: auto; grid-column: 1 / -1; font-size: 12px; }
-  .yuma-grid-head dl { gap: 9px; }
+  .yuma-footer { top: 36%; left: 2%; }
+  .yuma-bakery-product { top: auto; bottom: 0; }
+  .yuma-grid { aspect-ratio: auto; padding: var(--content-inset) var(--grid-field-right) 7% var(--grid-field-left); row-gap: 18px; grid-template-rows: auto; }
+  .yuma-grid-title { position: relative; inset: auto; grid-column: 1 / -1; margin-left: calc(var(--content-inset) - 8.605578cqw); }
+  .yuma-grid-stats { inset: auto; grid-column: 1 / -1; grid-row: auto; font-size: 12px; }
   .yuma-grid figure { position: relative; inset: auto; grid-column: 1 / -1; grid-row: auto; width: 100% !important; justify-self: stretch; }
   .yuma-grid figure figcaption { margin: -2% 0 3%; font-size: 12px; text-align: left; }
+  .yuma-grid-baker { margin-top: 20px !important; }
+  .yuma-grid-measure { top: -20px; font-size: 12px; }
+  .yuma-grid-measure::after { height: 7px; }
   .yuma-bakery-detail { width: 88%; left: 6%; top: 6%; }
   .yuma-delivery { grid-template-columns: minmax(0,1fr); }
   .yuma-courier { aspect-ratio: 2 / 1; }
