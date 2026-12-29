@@ -10,6 +10,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="portfolio.css?v=yuma-live-motion-20261228">
   <script defer src="portfolio.js?v=yuma-case-20261228"></script>
+<style>
+/* Animated client logos in the YUMAPOS homepage mockup. */
+.yuma-home-inner .yuma-logos-marquee{position:absolute;z-index:3;left:9.5%;top:36.1%;width:81%;height:3.1%;overflow:hidden;background:#fff;pointer-events:none;}
+.yuma-logos-track{display:flex;width:200%;height:100%;animation:yuma-logo-scroll 28s linear infinite;will-change:transform;}
+.yuma-logos-track span{flex:0 0 50%;height:100%;background-image:url('assets/var5/yuma-new-home.webp');background-repeat:no-repeat;background-size:123.45679% auto;background-position:50% 37.255%;}
+.yuma-logos-marquee::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,transparent 5%,transparent 95%,#fff 100%);}
+@keyframes yuma-logo-scroll{to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion:reduce){.yuma-home-inner .yuma-logos-marquee{display:none;}}
+</style>
 </head>
 <body>
   <!-- Yandex.Metrika counter -->
@@ -644,7 +653,7 @@
         </div>
         <figure class="drinks-photo yuma-owner"><img src="assets/var5/yuma-new-owner.webp" alt="Владелец кафе на сайте YUMAPOS" width="1806" height="1295" loading="lazy" decoding="async"></figure>
       </section>
-      <figure class="yuma-panel yuma-home"><div class="yuma-home-inner"><img src="assets/var5/yuma-new-home.webp" alt="Главная страница сайта YUMAPOS в окне браузера" width="1257" height="1682" loading="lazy" decoding="async"></div></figure>
+      <figure class="yuma-panel yuma-home"><div class="yuma-home-inner"><img src="assets/var5/yuma-new-home.webp" alt="Главная страница сайта YUMAPOS в окне браузера" width="1257" height="1682" loading="lazy" decoding="async"><div class="yuma-logos-marquee" aria-hidden="true"><div class="yuma-logos-track"><span></span><span></span></div></div></div></figure>
       <section class="drinks-split yuma-visual" aria-label="Типографика и цветовая палитра сайта">
         <section class="yuma-panel yuma-type" aria-label="Типографика сайта">
           <img class="yuma-type-pattern" src="assets/var5/yuma-new-type.svg" alt="" width="626" height="517" loading="lazy" decoding="async">
