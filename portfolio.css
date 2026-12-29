@@ -1493,13 +1493,13 @@ img { display: block; }
 /* Unified portfolio actions — PT Root UI, Phosphor style, responsive type.
    Glass case controls are deliberately unchanged. Phosphor Icons (MIT): https://github.com/phosphor-icons/core */
 :root {
-  --action-size: var(--body-size);
-  --action-icon: 1.125em;
+  --action-size: clamp(14px, 1.05vw, 16px);
+  --action-icon: 18px;
   --action-gap: 8px;
-  --action-height: max(44px, calc(var(--action-size) * 2.5));
+  --action-height: clamp(36px, calc(var(--action-size) * 2.5), 40px);
   --action-primary: #111;
-  --action-primary-hover: #333;
-  --action-inverse-hover: #e5e5e5;
+  --action-primary-hover: var(--action-primary);
+  --action-inverse-hover: #fff;
   --action-link-hover: #616161;
   --telegram-blue: #229ed9;
   --icon-telegram: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%20fill%3D%22%23000%22%3E%3Cpath%20d%3D%22M228.88%2C26.19a9%2C9%2C0%2C0%2C0-9.16-1.57L17.06%2C103.93a14.22%2C14.22%2C0%2C0%2C0%2C2.43%2C27.21L72%2C141.45V200a15.92%2C15.92%2C0%2C0%2C0%2C10%2C14.83%2C15.91%2C15.91%2C0%2C0%2C0%2C17.51-3.73l25.32-26.26L165%2C220a15.88%2C15.88%2C0%2C0%2C0%2C10.51%2C4%2C16.3%2C16.3%2C0%2C0%2C0%2C5-.79%2C15.85%2C15.85%2C0%2C0%2C0%2C10.67-11.63L231.77%2C35A9%2C9%2C0%2C0%2C0%2C228.88%2C26.19Zm-61.14%2C36L78.15%2C126.35l-49.6-9.73ZM88%2C200V152.52l24.79%2C21.74Zm87.53%2C8L92.85%2C135.5l119-85.29Z%22%2F%3E%3C%2Fsvg%3E");
@@ -1525,7 +1525,7 @@ img { display: block; }
 }
 .pill-button:hover, .service-cta:hover { background: var(--action-primary-hover); }
 .offer-page .offer-contact {
-  --action-size: max(var(--body-size), var(--offer-body));
+  --action-size: clamp(14px, 1.05vw, 16px);
   font-size: var(--action-size);
   font-weight: 400;
   gap: var(--action-gap);
@@ -1558,23 +1558,23 @@ img { display: block; }
   gap: 6px;
   max-width: 100%;
   min-height: var(--action-height);
-  font-size: max(var(--body-size), var(--offer-body));
+  font-size: var(--action-size);
   font-weight: 400;
   line-height: 1.35;
   text-decoration: none;
 }
-.offer-text-link::after, .offer-example::after { --action-mask: var(--icon-arrow-up-right); transition: transform .18s ease; }
+.offer-text-link::after, .offer-example::after { --action-mask: var(--icon-arrow-up-right); }
 .offer-text-link:hover, .offer-example:hover { color: var(--action-link-hover); text-decoration: none; }
 .offer-hero .offer-text-link:hover { color: #bdbdbd; }
-.offer-text-link:hover::after, .offer-example:hover::after { transform: translateX(4px); }
+
 .case-return .back, .project-panel:has(.drinks-case) .case-return .back {
   font: 400 var(--action-size)/1.35 var(--body-font);
   min-height: var(--action-height);
   gap: 6px;
 }
-.case-return .back::before { --action-mask: var(--icon-arrow-up-right); transform: rotate(-135deg); transition: translate .18s ease; }
+.case-return .back::before { --action-mask: var(--icon-arrow-up-right); transform: rotate(-135deg); }
 .case-return .back:hover { color: #bdbdbd; text-decoration: none; }
-.case-return .back:hover::before { translate: -4px 0; }
+
 .case-link, .service-crosslink a { text-decoration: none; font-weight: 400; transition: opacity .18s ease; }
 .case-link:hover, .service-crosslink a:hover { opacity: .7; }
 .offer-work-example:hover > span { text-decoration: none; color: var(--action-link-hover); }
@@ -1612,4 +1612,57 @@ img { display: block; }
   .offer-text-link::after, .offer-example::after, .case-return .back::before { transition: none; }
   .offer-text-link:hover::after, .offer-example:hover::after { transform: none; }
   .case-return .back:hover::before { translate: none; }
+}
+
+/* Compact portfolio actions: fixed visual scale, optically centered type. */
+.profile-header nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 3px 0;
+  padding-inline: clamp(8px, 1vw, 14px);
+  line-height: 1.25;
+}
+.profile-header nav a:first-child { padding-inline-start: clamp(8px, 1vw, 14px); }
+.profile-header nav a:not([aria-current]):hover { background: transparent; color: var(--ink); }
+.pill-button, .service-cta, .offer-page .offer-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px 5px;
+  line-height: 1.25;
+}
+.pill-button:hover, .service-cta:hover { color: #fffc; background: var(--action-primary); }
+.offer-hero .offer-contact:hover, .service-intro .service-cta:hover { color: #111b; background: #fff; }
+.offer-text-link, .offer-example, .case-return .back,
+.project-panel:has(.drinks-case) .case-return .back { padding-block: 3px 0; line-height: 1.25; }
+.case-link, .service-crosslink a { font-size: var(--action-size); }
+.pill-button::after, .offer-text-link::after, .offer-example::after, .case-return .back::before {
+  position: relative;
+  top: -1.5px;
+  transition: none;
+}
+.offer-text-link:hover::after, .offer-example:hover::after { transform: none; }
+.case-return .back:hover::before { translate: none; }
+.offer-text-link, .offer-example, .case-link, .service-crosslink a,
+.offer-text-link:hover, .offer-example:hover, .case-return .back:hover, .case-return .back:focus-visible,
+.offer-work-example:hover > span {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 4px;
+}
+.case-return .back:hover { color: var(--ink-inverse); }
+.offer-faq-list summary::after { margin-top: 0; align-self: center; }
+@media (max-width: 1279px) {
+  :root { --action-size: 14px; --action-icon: 16px; --action-gap: 6px; }
+  .offer-page .offer-contact { --action-size: 14px; padding-inline: 12px; }
+  .pill-button, .service-cta { padding-inline: 12px; }
+  .mobile-nav { font-size: clamp(13px, 3.4vw, 14px); }
+  .mobile-nav a { min-height: 36px; padding-block: 7px 4px; padding-inline: clamp(7px, 2.5vw, 12px); }
+  .mobile-nav a:not([aria-current]):not(.mobile-contact):hover { background: transparent; }
+  .mobile-nav .mobile-contact { display: flex; align-items: center; justify-content: center; gap: 0; padding: 0; line-height: 0; }
+  .mobile-nav .mobile-contact::after { width: 22px; height: 22px; }
+  .mobile-nav .mobile-contact:hover { background: var(--telegram-blue); }
+  .mobile-nav .mobile-contact:active { background: #188bc3; }
 }
