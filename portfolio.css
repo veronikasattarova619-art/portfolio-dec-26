@@ -1691,12 +1691,12 @@ img { display: block; }
   .intro h1 { line-height: 1.15; }
   .feed-info {
     margin-top: 12px;
-    padding: 0 4px;
+    padding: 0 16px;
     background: transparent;
     color: var(--ink-inverse);
   }
   .feed-info h2 { font-weight: 500; }
   .feed-info small { margin-top: 4px; color: #999; }
   .feed-destination { color: var(--ink-inverse); }
-  .feed-arrow { top: 3px; right: 4px; filter: brightness(0) invert(1); }
+  .feed-arrow { top: 3px; right: 16px; filter: brightness(0) invert(1); }
 }
