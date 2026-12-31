@@ -1685,3 +1685,18 @@ img { display: block; }
   50% { translate: 0 -1.8px; rotate: var(--r, 0deg); }
   75% { translate: calc(-.6 * var(--drift-x, 1px)) 1.8px; rotate: calc(var(--r, 0deg) - .6 * var(--drift-angle, 2deg)); }
 }
+
+/* Mobile project captions and positioning headline. */
+@media (max-width: 1279px) {
+  .intro h1 { line-height: 1.15; }
+  .feed-info {
+    margin-top: 12px;
+    padding: 0 4px;
+    background: transparent;
+    color: var(--ink-inverse);
+  }
+  .feed-info h2 { font-weight: 500; }
+  .feed-info small { margin-top: 4px; color: #999; }
+  .feed-destination { color: var(--ink-inverse); }
+  .feed-arrow { top: 3px; right: 4px; filter: brightness(0) invert(1); }
+}
