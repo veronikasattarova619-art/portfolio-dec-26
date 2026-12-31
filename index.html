@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="portfolio.css?v=mobile-captions-20261231">
-  <script defer src="portfolio.js?v=yuma-case-20261228"></script>
+  <link rel="stylesheet" href="portfolio.css?v=cases-20270101">
+  <script defer src="portfolio.js?v=cases-20270101"></script>
 <style>
 /* Animated client logos in the YUMAPOS homepage mockup. */
 .yuma-home-inner .yuma-logos-marquee{position:absolute;z-index:3;left:9.5%;top:36.1%;width:81%;height:3.1%;overflow:hidden;background:#fff;pointer-events:none;}
@@ -358,27 +358,36 @@
     </article>
   </template>
 
-  <template id="studyspace-story">
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Один следующий шаг</h2>
-        <p>У текущего урока три действия: открыть видео, открыть конспект или отметить урок пройденным. Рядом видны очередь уроков и прогресс курса. Так после входа можно сразу продолжить учёбу, без поиска ссылки.</p>
+  <template id="studyspace-case">
+    <article class="case-view drinks-case study-case">
+      <header class="drinks-case-header">
+        <img src="assets/var5/study-new-hero.jpg" alt="" class="drinks-case-background" width="2528" height="1696" fetchpriority="high">
+        <div class="drinks-heading-grid">
+          <div class="drinks-tags drinks-header-tags" aria-label="Информация о проекте"><h1>Studyspace — планер обучения</h1><span>Личный проект</span><span>Вайб-кодинг</span><span>2026</span></div>
+          <h2 class="drinks-display">О проекте</h2>
+          <p class="drinks-lead">Studyspace — персональный планер, который объединяет учебные материалы с разных платформ, помогает отслеживать прогресс и последовательно проходить курсы.</p>
+        </div>
+      </header>
+      <section class="drinks-split drinks-task study-task" aria-labelledby="study-task-title">
+        <div class="drinks-card drinks-task-copy">
+          <div class="drinks-text-group"><h2 class="drinks-label" id="study-task-title">Задача</h2><p class="drinks-lead">Создать инструмент для самостоятельного обучения, который избавит от необходимости хранить ссылки в разных местах и каждый раз вспоминать, на каком уроке остановилась.</p></div>
+          <div class="drinks-text-group"><h3 class="drinks-label">Решение</h3><p>Спроектировала пользовательские сценарии, структуру и интерфейсы планера. С помощью GPT собрала рабочее веб-приложение с импортом учебных материалов и сохранением прогресса.</p></div>
+        </div>
+        <figure class="drinks-photo study-collage"><img src="assets/var5/study-new-collage.png" alt="Коллаж из компонентов Studyspace: карточки курсов, прогресс и уроки" width="627" height="617" loading="lazy" decoding="async"></figure>
+      </section>
+      <figure class="drinks-photo study-demo">
+        <img class="study-demo-background" src="assets/var5/study-new-sofa.png" alt="" width="1484" height="1060" loading="lazy" decoding="async">
+        <img class="study-demo-animation" src="assets/var5/studyspace-calm.gif" alt="Анимация работы Studyspace: библиотека, уроки и отслеживание прогресса" width="1000" height="614" loading="lazy" decoding="async">
+      </figure>
+      <div class="drinks-split study-design-pair">
+        <figure class="drinks-photo"><img src="assets/var5/study-new-type.png" alt="Типографика: Lora Regular / Medium и Inter Regular" width="626" height="532" loading="lazy" decoding="async"></figure>
+        <figure class="drinks-photo"><img src="assets/var5/study-new-palette.png" alt="Цветовая палитра интерфейса и шести направлений обучения" width="626" height="532" loading="lazy" decoding="async"></figure>
       </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Библиотека и добавление уроков</h2>
-        <p>В библиотеке можно отфильтровать курсы по направлению и увидеть прогресс каждого. Чтобы добавить материалы, достаточно импортировать плейлист YouTube или публичную папку Яндекс Диска. Уроки из других источников можно вставить списком и расположить в нужном порядке.</p>
+      <div class="drinks-split study-scenes-pair">
+        <figure class="drinks-photo"><img src="assets/var5/study-new-desk.png" alt="Вечерний учебный стол с ноутбуком, книгами и конспектом" width="1254" height="1254" loading="lazy" decoding="async"></figure>
+        <figure class="drinks-photo"><img src="assets/var5/study-new-course.png" alt="Мокап страницы курса с уроками и конспектами" width="626" height="626" loading="lazy" decoding="async"></figure>
       </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Результат</h2>
-        <p>Собрала рабочую версию на Vercel и Supabase. На демо показала, как добавить уроки, открыть курс из библиотеки и вернуться к текущему уроку с экрана «Сегодня».</p>
-      </div>
-    </section>
+    </article>
   </template>
 
   <template id="office-case">
@@ -729,28 +738,27 @@
     </section>
   </template>
 
-  <template id="eco-story">
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Идея: маленький семейный бренд</h2>
-        <p>Хотела, чтобы Eco Fruits воспринимался как небольшое семейное дело. Для первого экрана сгенерировала сцену в саду: бутылки рядом с корзиной фруктов, в пятнах солнца. В блоке о бренде использовала готовую фотографию мужчины с урожаем. Она поддерживает ощущение личной заботы, которое я хотела передать.</p>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Цвет и шрифт</h2>
-        <p>Тёмно-зелёный фон продолжает тени и листву с первого экрана. Светлая курсивная антиква поддерживает камерный тон, а жёлтый на кнопках перекликается с цветом сока и выделяет действие на тёмном фоне. Первый кадр и бутылки для карточек я сгенерировала в Midjourney.</p>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-text">
-        <h2>Результат</h2>
-        <p>Моя работа вошла в число двух финалистов. Организаторы присудили каждой финалистке по 8 000 ₽.</p>
-        <a class="case-link" href="https://t.me/dzgn_review/2485" target="_blank" rel="noopener">Итоги конкурса</a>
-      </div>
-    </section>
+  <template id="eco-case">
+    <article class="case-view drinks-case eco-case">
+      <header class="drinks-case-header">
+        <img src="assets/var5/eco-new-hero.png" alt="" class="drinks-case-background" width="1279" height="872" fetchpriority="high">
+        <div class="drinks-heading-grid">
+          <div class="drinks-tags drinks-header-tags" aria-label="Информация о проекте"><h1>Eco Fruits</h1><span>Веб-дизайн</span><span>Конкурсный проект</span><span>2026</span></div>
+          <h2 class="drinks-display">О проекте</h2>
+          <div class="eco-heading-copy"><p class="drinks-lead">Концепция лендинга для бренда натуральных соков Eco Fruits, разработанная в рамках дизайн-конкурса @dsgn_wow.</p>
+            <div class="eco-prize"><strong>8 000 ₽</strong><span><img src="assets/var5/eco-new-star.svg" alt="" width="21" height="21">Полученный приз</span></div>
+          </div>
+        </div>
+      </header>
+      <section class="drinks-split drinks-task eco-task" aria-labelledby="eco-task-title">
+        <div class="drinks-card drinks-task-copy">
+          <div class="drinks-text-group"><h2 class="drinks-label" id="eco-task-title">Задача</h2><p class="drinks-lead">Разработать визуальную концепцию лендинга из четырёх блоков на основе предоставленного текста и передать ценности бренда через дизайн.</p></div>
+          <div class="drinks-text-group"><h3 class="drinks-label">Решение</h3><p>Представила Eco Fruits как небольшое семейное производство. В основу визуального стиля легли природные оттенки, тёплые фотографии и выразительная типографика. В Midjourney сгенерировала ключевую фотографию для первого экрана и изображения бутылок для каталога.</p></div>
+        </div>
+        <figure class="drinks-photo eco-brand"><img src="assets/var5/eco-new-brand.png" alt="Палитра Eco Fruits и образ семейного производства" width="627" height="617" loading="lazy" decoding="async"></figure>
+      </section>
+      <figure class="drinks-photo eco-page"><img src="assets/var5/eco-new-page.png" alt="Полный дизайн лендинга натуральных соков Eco Fruits: первый экран, о бренде, каталог и форма заказа" width="1255" height="2140" loading="lazy" decoding="async"></figure>
+    </article>
   </template>
   <template id="pricing-page">
     <article class="service-page offer-page offer-pricing">

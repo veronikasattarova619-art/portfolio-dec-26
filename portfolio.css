@@ -1704,3 +1704,28 @@ img { display: block; }
   .feed-destination { color: var(--ink-inverse); }
   .feed-arrow { top: 3px; right: 16px; filter: brightness(0) invert(1); }
 }
+
+/* Studyspace and Eco Fruits: portfolio-specific modules, shared case structure. */
+.study-case .drinks-case-header::before { background: rgb(0 0 0 / 30%); }
+.study-case .drinks-case-background { object-position: center 45%; }
+.eco-case .drinks-case-header::before { background: rgb(0 0 0 / 43%); }
+.eco-case .drinks-case-background { object-position: center; }
+.study-case, .eco-case { --drinks-label-color: #a1a1a6; }
+.study-task .drinks-task-copy, .eco-task .drinks-task-copy { min-height: 49.163cqw; }
+.study-collage, .eco-brand { background: #f5f2ed; }
+.study-demo { aspect-ratio: 1255 / 840; background: #d7e8fc; }
+.study-demo > .study-demo-background { position: absolute; inset: 0; width: 135.62%; height: auto; max-width: none; left: 51.47%; transform: translateX(-50%); }
+.study-demo > .study-demo-animation { position: absolute; width: 68.18%; height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 1.19cqw; box-shadow: 0 14px 22px #00000012, 0 17px 52px #00000005; }
+.study-design-pair > .drinks-photo { aspect-ratio: 626 / 532; background: #fff; }
+.study-scenes-pair > .drinks-photo { aspect-ratio: 1; background: #f5f2ed; }
+.eco-heading-copy { display: grid; justify-items: start; gap: clamp(18px, 2.5cqw, 34px); }
+.eco-prize { display: grid; gap: 7px; padding: 14px 16px; border: 1px solid #ffffff6e; border-radius: 9px; color: #fff; }
+.eco-prize strong { font-size: var(--drinks-lead-size); line-height: 1.15; font-weight: 500; }
+.eco-prize span { display: flex; align-items: center; gap: 8px; color: #ffffffc7; font-size: var(--drinks-body-size); line-height: 1.2; }
+.eco-prize img { width: 21px; height: 21px; }
+.eco-page { aspect-ratio: 1255 / 2140; background: #f6dc85; }
+@container drinks-case (max-width: 850px) {
+  .study-task .drinks-task-copy, .eco-task .drinks-task-copy { min-height: 0; }
+  .study-design-pair > .drinks-photo { aspect-ratio: 626 / 532; }
+  .study-demo > .study-demo-animation { width: 86%; }
+}

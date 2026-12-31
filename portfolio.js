@@ -136,14 +136,7 @@ mobileLayout.addEventListener('change', hidePointerHint);
 const assets = 'assets/var5/';
 const caseDetails = {
   drinks: { template: '#drinks-case' },
-  studyspace: {
-    image: assets + 'home-imgRectangle34624181.png',
-    description: "Личный планер для курсов с разных источников. Показывает следующий урок и помогает продолжить с того места, где я остановилась.",
-    task: "Мои курсы хранились на разных платформах и в облаке. Чтобы продолжить учёбу, приходилось искать ссылку и вспоминать, какой урок был последним. Я хотела собрать материалы и прогресс в одном месте.",
-    solution: "Я спроектировала сценарии и три основных экрана: «Сегодня» с текущим уроком и очередью, библиотеку курсов и страницу курса с уроками и конспектами. Рабочую версию собрала с помощью GPT.",
-    tags: "Личный проект · Продуктовый дизайн",
-    story: '#studyspace-story',
-  },
+  studyspace: { template: '#studyspace-case' },
   'back-office': { template: '#office-case' },
   game: { template: '#game-case' },
   smile: { template: '#smile-case' },
@@ -157,13 +150,7 @@ const caseDetails = {
     story: '#brand-story',
   },
   tilda: { template: '#yuma-case' },
-  eco: {
-    image: assets + 'home-imgRectangle34624180.png',
-    description: "Конкурсный лендинг для соков Eco Fruits, в котором бренд выглядит как небольшое семейное дело.",
-    task: "Для конкурса @dsgn_wow нужно было собрать лендинг Eco Fruits из четырёх блоков в одном макете 1200 × 2400 px. Текст дали организаторы. Я отвечала за визуальную концепцию, палитру и изображения.",
-    tags: "2025 · Веб-дизайн · Конкурс",
-    story: '#eco-story',
-  },
+  eco: { template: '#eco-case' },
 };
 
 const projectCards = Array.from(projects.childNodes);
