@@ -1859,3 +1859,65 @@ img { display: block; }
   .study-type-description { font-size: 3.7cqw; }
   .study-fonts span { font-size: 3cqw; }
 }
+
+/* Eco Fruits — live brand palette and original design presentation. */
+.eco-palette {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 626.5 / 617;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: 64.15% minmax(0,1fr);
+  gap: var(--frame-gap);
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: #000;
+  container-type: inline-size;
+}
+.eco-color {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .96cqw;
+  padding: 3.2cqw;
+  border-radius: 1.28cqw;
+  color: #191b1a;
+}
+.eco-color strong { font-size: 2.56cqw; line-height: 1.2; font-weight: 700; }
+.eco-color span { font-size: 2.24cqw; line-height: 1.2; font-weight: 400; }
+.eco-color-cream { background: #e5e5d9; }
+.eco-color-sun { background: #fcc64a; }
+.eco-color-pine { background: #263414; color: #fff; }
+.eco-color-olive { background: #57602b; color: #fff; }
+.eco-farmer {
+  position: absolute;
+  top: 5.19%;
+  left: 7.5%;
+  width: 70.06%;
+  height: 58.83%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+.eco-page-showcase {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1255 / 2140;
+  background: #f6dc85;
+}
+.eco-page-showcase > img {
+  width: 74.58%;
+  height: auto;
+  aspect-ratio: 1 / 2;
+  object-fit: contain;
+  border-radius: 1.35cqw;
+  border: 1px solid #00000042;
+}
+@container drinks-case (max-width: 500px) {
+  .eco-color strong { font-size: 3.4cqw; }
+  .eco-color span { font-size: 3cqw; }
+  .eco-page-showcase { aspect-ratio: 1 / 2.1; }
+  .eco-page-showcase > img { width: 90%; border-radius: 1.65cqw; }
+}
