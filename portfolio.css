@@ -1934,3 +1934,21 @@ img { display: block; }
     box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 20%);
   }
 }
+
+/* Mobile case headers: tags at the top, project introduction at the bottom. */
+@media (max-width: 1279px) {
+  @container drinks-case (max-width: 850px) {
+    .drinks-case-header {
+      display: flex;
+      flex-direction: column;
+    }
+    .drinks-case-header > .drinks-heading-grid {
+      flex: 1 1 auto;
+      grid-template-rows: minmax(min-content, 1fr) auto auto;
+      align-items: start;
+    }
+    .drinks-case-header .drinks-header-tags {
+      margin-bottom: 30px;
+    }
+  }
+}
