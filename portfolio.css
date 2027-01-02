@@ -1893,10 +1893,12 @@ img { display: block; }
 .eco-color-olive { background: #57602b; color: #fff; }
 .eco-farmer {
   position: absolute;
-  top: 5.19%;
+  grid-area: 1 / 1 / 2 / 3;
+  bottom: -0.5px;
   left: 7.5%;
   width: 70.06%;
-  height: 58.83%;
+  height: auto;
+  display: block;
   object-fit: contain;
   object-position: center bottom;
   pointer-events: none;
