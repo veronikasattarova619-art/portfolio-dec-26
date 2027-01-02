@@ -1722,7 +1722,7 @@ img { display: block; }
 .eco-prize { display: grid; gap: 7px; padding: 14px 16px; border: 1px solid #ffffff6e; border-radius: 9px; color: #fff; }
 .eco-prize strong { font-size: clamp(18px, 2cqw, 25px); line-height: 1.15; font-weight: 500; }
 .eco-prize span { display: flex; align-items: center; gap: 8px; color: #ffffffc7; font-size: var(--drinks-body-size); line-height: 1.2; }
-.eco-prize img { width: 21px; height: 21px; }
+.eco-prize img { width: 24px; height: 24px; flex: none; transform: translateY(-2px); }
 .eco-page { aspect-ratio: 1255 / 2140; background: #f6dc85; }
 @container drinks-case (max-width: 850px) {
   .study-task .drinks-task-copy, .eco-task .drinks-task-copy { min-height: 0; }
