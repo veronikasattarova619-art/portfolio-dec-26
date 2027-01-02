@@ -1923,3 +1923,14 @@ img { display: block; }
   .eco-page-showcase { aspect-ratio: 1 / 2.1; }
   .eco-page-showcase > img { width: 90%; border-radius: 1.65cqw; }
 }
+
+/* More breathing room and better cover contrast on the mobile portfolio layout. */
+@media (max-width: 1279px) {
+  @container drinks-case (max-width: 850px) {
+    .drinks-header-tags { margin-bottom: 24px; }
+  }
+  .drinks-case .drinks-case-header::before,
+  .case-view .case-cover .tile-image::after {
+    box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 20%);
+  }
+}
